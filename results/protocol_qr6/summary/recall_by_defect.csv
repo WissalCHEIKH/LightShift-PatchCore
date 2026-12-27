@@ -1,0 +1,109 @@
+category,defect_type,method,lighting,recall,logical
+carpet,color,B2-Instance Norm+B3,modifié,1.0,False
+carpet,color,B2-Instance Norm+B3,origine,1.0,False
+carpet,color,B3,modifié,1.0,False
+carpet,color,B3,origine,1.0,False
+carpet,color,Vanilla,modifié,1.0,False
+carpet,color,Vanilla,origine,1.0,False
+carpet,cut,B2-Instance Norm+B3,modifié,0.9444444444444444,False
+carpet,cut,B2-Instance Norm+B3,origine,1.0,False
+carpet,cut,B3,modifié,0.9027777777777778,False
+carpet,cut,B3,origine,1.0,False
+carpet,cut,Vanilla,modifié,1.0,False
+carpet,cut,Vanilla,origine,1.0,False
+carpet,hole,B2-Instance Norm+B3,modifié,0.9444444444444444,False
+carpet,hole,B2-Instance Norm+B3,origine,1.0,False
+carpet,hole,B3,modifié,0.9166666666666666,False
+carpet,hole,B3,origine,1.0,False
+carpet,hole,Vanilla,modifié,1.0,False
+carpet,hole,Vanilla,origine,1.0,False
+carpet,metal_contamination,B2-Instance Norm+B3,modifié,0.75,False
+carpet,metal_contamination,B2-Instance Norm+B3,origine,1.0,False
+carpet,metal_contamination,B3,modifié,0.6388888888888888,False
+carpet,metal_contamination,B3,origine,1.0,False
+carpet,metal_contamination,Vanilla,modifié,0.9861111111111112,False
+carpet,metal_contamination,Vanilla,origine,1.0,False
+carpet,thread,B2-Instance Norm+B3,modifié,0.9358974358974359,False
+carpet,thread,B2-Instance Norm+B3,origine,1.0,False
+carpet,thread,B3,modifié,0.9102564102564102,False
+carpet,thread,B3,origine,1.0,False
+carpet,thread,Vanilla,modifié,1.0,False
+carpet,thread,Vanilla,origine,1.0,False
+metal_nut,bent,B2-Instance Norm+B3,modifié,0.9607843137254902,False
+metal_nut,bent,B2-Instance Norm+B3,origine,1.0,False
+metal_nut,bent,B3,modifié,0.7647058823529411,False
+metal_nut,bent,B3,origine,1.0,False
+metal_nut,bent,Vanilla,modifié,1.0,False
+metal_nut,bent,Vanilla,origine,1.0,False
+metal_nut,color,B2-Instance Norm+B3,modifié,1.0,False
+metal_nut,color,B2-Instance Norm+B3,origine,1.0,False
+metal_nut,color,B3,modifié,0.9222222222222223,False
+metal_nut,color,B3,origine,1.0,False
+metal_nut,color,Vanilla,modifié,1.0,False
+metal_nut,color,Vanilla,origine,1.0,False
+metal_nut,flip,B2-Instance Norm+B3,modifié,1.0,True
+metal_nut,flip,B2-Instance Norm+B3,origine,1.0,True
+metal_nut,flip,B3,modifié,1.0,True
+metal_nut,flip,B3,origine,1.0,True
+metal_nut,flip,Vanilla,modifié,1.0,True
+metal_nut,flip,Vanilla,origine,1.0,True
+metal_nut,scratch,B2-Instance Norm+B3,modifié,0.8854166666666666,False
+metal_nut,scratch,B2-Instance Norm+B3,origine,1.0,False
+metal_nut,scratch,B3,modifié,0.71875,False
+metal_nut,scratch,B3,origine,1.0,False
+metal_nut,scratch,Vanilla,modifié,1.0,False
+metal_nut,scratch,Vanilla,origine,1.0,False
+screw,manipulated_front,B2-Instance Norm+B3,modifié,0.23529411764705882,False
+screw,manipulated_front,B2-Instance Norm+B3,origine,0.8235294117647058,False
+screw,manipulated_front,B3,modifié,0.10784313725490197,False
+screw,manipulated_front,B3,origine,0.7058823529411765,False
+screw,manipulated_front,Vanilla,modifié,0.9901960784313726,False
+screw,manipulated_front,Vanilla,origine,0.7058823529411765,False
+screw,scratch_head,B2-Instance Norm+B3,modifié,0.20588235294117646,False
+screw,scratch_head,B2-Instance Norm+B3,origine,0.9411764705882353,False
+screw,scratch_head,B3,modifié,0.1568627450980392,False
+screw,scratch_head,B3,origine,0.8823529411764706,False
+screw,scratch_head,Vanilla,modifié,1.0,False
+screw,scratch_head,Vanilla,origine,0.8823529411764706,False
+screw,scratch_neck,B2-Instance Norm+B3,modifié,0.5196078431372549,False
+screw,scratch_neck,B2-Instance Norm+B3,origine,0.9411764705882353,False
+screw,scratch_neck,B3,modifié,0.47058823529411764,False
+screw,scratch_neck,B3,origine,0.9411764705882353,False
+screw,scratch_neck,Vanilla,modifié,1.0,False
+screw,scratch_neck,Vanilla,origine,0.9411764705882353,False
+screw,thread_side,B2-Instance Norm+B3,modifié,0.11458333333333333,False
+screw,thread_side,B2-Instance Norm+B3,origine,0.625,False
+screw,thread_side,B3,modifié,0.10416666666666667,False
+screw,thread_side,B3,origine,0.75,False
+screw,thread_side,Vanilla,modifié,0.9895833333333334,False
+screw,thread_side,Vanilla,origine,0.75,False
+screw,thread_top,B2-Instance Norm+B3,modifié,0.3020833333333333,False
+screw,thread_top,B2-Instance Norm+B3,origine,1.0,False
+screw,thread_top,B3,modifié,0.21875,False
+screw,thread_top,B3,origine,1.0,False
+screw,thread_top,Vanilla,modifié,1.0,False
+screw,thread_top,Vanilla,origine,1.0,False
+transistor,bent_lead,B2-Instance Norm+B3,modifié,0.6666666666666666,False
+transistor,bent_lead,B2-Instance Norm+B3,origine,0.8571428571428571,False
+transistor,bent_lead,B3,modifié,0.6190476190476191,False
+transistor,bent_lead,B3,origine,1.0,False
+transistor,bent_lead,Vanilla,modifié,1.0,False
+transistor,bent_lead,Vanilla,origine,1.0,False
+transistor,cut_lead,B2-Instance Norm+B3,modifié,0.8571428571428571,False
+transistor,cut_lead,B2-Instance Norm+B3,origine,1.0,False
+transistor,cut_lead,B3,modifié,0.6190476190476191,False
+transistor,cut_lead,B3,origine,1.0,False
+transistor,cut_lead,Vanilla,modifié,1.0,False
+transistor,cut_lead,Vanilla,origine,1.0,False
+transistor,damaged_case,B2-Instance Norm+B3,modifié,0.8571428571428571,False
+transistor,damaged_case,B2-Instance Norm+B3,origine,1.0,False
+transistor,damaged_case,B3,modifié,0.6428571428571429,False
+transistor,damaged_case,B3,origine,1.0,False
+transistor,damaged_case,Vanilla,modifié,1.0,False
+transistor,damaged_case,Vanilla,origine,1.0,False
+transistor,misplaced,B2-Instance Norm+B3,modifié,0.8571428571428571,True
+transistor,misplaced,B2-Instance Norm+B3,origine,0.8571428571428571,True
+transistor,misplaced,B3,modifié,0.7857142857142857,True
+transistor,misplaced,B3,origine,1.0,True
+transistor,misplaced,Vanilla,modifié,1.0,True
+transistor,misplaced,Vanilla,origine,1.0,True

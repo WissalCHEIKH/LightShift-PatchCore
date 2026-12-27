@@ -137,6 +137,8 @@ python -m src.protocol.comparisons                       # → results/comparais
 python -m src.protocol.run_protocol --seeds 42 --shifts blur perspective --variants instance_norm --b1-variants --out results/protocol_qr6   # QR6
 python -m src.protocol.analyze_protocol --results results/protocol_qr6 && python -m src.protocol.analyze_protocol
 python -m src.protocol.latency_cpu --data-root data/raw/mvtec_anomaly_detection   # QR5 sur processeur
+python -m src.protocol.run_protocol --seeds 42 --categories bottle tile wood --variants instance_norm --b1-variants --out results/protocol_extra
+python -m src.protocol.analyze_protocol --results results/protocol_extra --fixed-method "B2-Instance Norm+B3"   # H10, méthode figée
 ```
 
 Sorties : `scores.csv.gz` (un score par image, méthode et éclairage), `pixel_metrics.csv`,

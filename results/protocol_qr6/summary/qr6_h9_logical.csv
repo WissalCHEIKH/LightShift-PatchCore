@@ -1,0 +1,3 @@
+category,defect_type,recall_logical,recall_others_mean,gap,lower_by_margin
+metal_nut,flip,1.0,0.9487336601307189,-0.051266339869281086,False
+transistor,misplaced,0.8571428571428571,0.7936507936507936,-0.06349206349206349,False

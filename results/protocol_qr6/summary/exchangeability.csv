@@ -1,0 +1,65 @@
+method,seed,category,shift,tested_on,calibrated_on,fpr,recall,f1
+B3,42,carpet,blur,intensité 2,intensité 1,1.0,1.0,0.8611111111111112
+B3,42,carpet,blur,intensité 2,même intensité,0.1,0.7096774193548387,0.8148148148148148
+B3,42,carpet,blur,intensité 3,intensité 1,1.0,1.0,0.8611111111111112
+B3,42,carpet,blur,intensité 3,même intensité,0.1,0.7419354838709677,0.8363636363636363
+B3,42,carpet,perspective,intensité 2,intensité 1,0.75,0.9838709677419355,0.8840579710144928
+B3,42,carpet,perspective,intensité 2,même intensité,0.15,0.9193548387096774,0.9344262295081968
+B3,42,carpet,perspective,intensité 3,intensité 1,1.0,1.0,0.8611111111111112
+B3,42,carpet,perspective,intensité 3,même intensité,0.15,0.9193548387096774,0.9344262295081968
+B3,42,metal_nut,blur,intensité 2,intensité 1,1.0,1.0,0.8951048951048951
+B3,42,metal_nut,blur,intensité 2,même intensité,0.06666666666666667,0.796875,0.8793103448275862
+B3,42,metal_nut,blur,intensité 3,intensité 1,1.0,1.0,0.8951048951048951
+B3,42,metal_nut,blur,intensité 3,même intensité,0.13333333333333333,0.578125,0.7184466019417476
+B3,42,metal_nut,perspective,intensité 2,intensité 1,0.13333333333333333,1.0,0.9846153846153847
+B3,42,metal_nut,perspective,intensité 2,même intensité,0.13333333333333333,1.0,0.9846153846153847
+B3,42,metal_nut,perspective,intensité 3,intensité 1,1.0,1.0,0.8951048951048951
+B3,42,metal_nut,perspective,intensité 3,même intensité,0.0,0.75,0.8571428571428571
+B3,42,screw,blur,intensité 2,intensité 1,1.0,1.0,0.8512820512820513
+B3,42,screw,blur,intensité 2,même intensité,0.13793103448275862,0.060240963855421686,0.10869565217391304
+B3,42,screw,blur,intensité 3,intensité 1,1.0,1.0,0.8512820512820513
+B3,42,screw,blur,intensité 3,même intensité,0.10344827586206896,0.060240963855421686,0.10989010989010989
+B3,42,screw,perspective,intensité 2,intensité 1,0.27586206896551724,0.6626506024096386,0.7534246575342466
+B3,42,screw,perspective,intensité 2,même intensité,0.06896551724137931,0.25301204819277107,0.39622641509433965
+B3,42,screw,perspective,intensité 3,intensité 1,0.7586206896551724,0.891566265060241,0.8268156424581006
+B3,42,screw,perspective,intensité 3,même intensité,0.13793103448275862,0.3373493975903614,0.48695652173913045
+B3,42,transistor,blur,intensité 2,intensité 1,1.0,1.0,0.5714285714285714
+B3,42,transistor,blur,intensité 2,même intensité,0.09523809523809523,0.5,0.6086956521739131
+B3,42,transistor,blur,intensité 3,intensité 1,1.0,1.0,0.5714285714285714
+B3,42,transistor,blur,intensité 3,même intensité,0.35714285714285715,0.5,0.49122807017543857
+B3,42,transistor,perspective,intensité 2,intensité 1,0.3333333333333333,0.9642857142857143,0.782608695652174
+B3,42,transistor,perspective,intensité 2,même intensité,0.11904761904761904,0.6428571428571429,0.7058823529411765
+B3,42,transistor,perspective,intensité 3,intensité 1,0.9285714285714286,1.0,0.5894736842105263
+B3,42,transistor,perspective,intensité 3,même intensité,0.11904761904761904,0.6785714285714286,0.7307692307692307
+B2-Instance Norm+B3,42,carpet,blur,intensité 2,intensité 1,0.6,0.9838709677419355,0.9037037037037037
+B2-Instance Norm+B3,42,carpet,blur,intensité 2,même intensité,0.05,0.9032258064516129,0.9411764705882353
+B2-Instance Norm+B3,42,carpet,blur,intensité 3,intensité 1,0.95,1.0,0.8671328671328671
+B2-Instance Norm+B3,42,carpet,blur,intensité 3,même intensité,0.0,0.6612903225806451,0.7961165048543689
+B2-Instance Norm+B3,42,carpet,perspective,intensité 2,intensité 1,0.15,1.0,0.9763779527559056
+B2-Instance Norm+B3,42,carpet,perspective,intensité 2,même intensité,0.1,1.0,0.9841269841269841
+B2-Instance Norm+B3,42,carpet,perspective,intensité 3,intensité 1,0.35,1.0,0.9465648854961832
+B2-Instance Norm+B3,42,carpet,perspective,intensité 3,même intensité,0.15,0.967741935483871,0.96
+B2-Instance Norm+B3,42,metal_nut,blur,intensité 2,intensité 1,0.8666666666666667,1.0,0.9078014184397163
+B2-Instance Norm+B3,42,metal_nut,blur,intensité 2,même intensité,0.06666666666666667,0.953125,0.9682539682539683
+B2-Instance Norm+B3,42,metal_nut,blur,intensité 3,intensité 1,1.0,1.0,0.8951048951048951
+B2-Instance Norm+B3,42,metal_nut,blur,intensité 3,même intensité,0.13333333333333333,0.890625,0.926829268292683
+B2-Instance Norm+B3,42,metal_nut,perspective,intensité 2,intensité 1,0.2,1.0,0.9770992366412213
+B2-Instance Norm+B3,42,metal_nut,perspective,intensité 2,même intensité,0.2,1.0,0.9770992366412213
+B2-Instance Norm+B3,42,metal_nut,perspective,intensité 3,intensité 1,0.9333333333333333,1.0,0.9014084507042254
+B2-Instance Norm+B3,42,metal_nut,perspective,intensité 3,même intensité,0.13333333333333333,0.921875,0.944
+B2-Instance Norm+B3,42,screw,blur,intensité 2,intensité 1,1.0,1.0,0.8512820512820513
+B2-Instance Norm+B3,42,screw,blur,intensité 2,même intensité,0.06896551724137931,0.07228915662650602,0.13186813186813187
+B2-Instance Norm+B3,42,screw,blur,intensité 3,intensité 1,1.0,1.0,0.8512820512820513
+B2-Instance Norm+B3,42,screw,blur,intensité 3,même intensité,0.1724137931034483,0.07228915662650602,0.1276595744680851
+B2-Instance Norm+B3,42,screw,perspective,intensité 2,intensité 1,0.3793103448275862,0.891566265060241,0.8809523809523809
+B2-Instance Norm+B3,42,screw,perspective,intensité 2,même intensité,0.06896551724137931,0.27710843373493976,0.42592592592592593
+B2-Instance Norm+B3,42,screw,perspective,intensité 3,intensité 1,0.8620689655172413,1.0,0.8691099476439791
+B2-Instance Norm+B3,42,screw,perspective,intensité 3,même intensité,0.13793103448275862,0.26506024096385544,0.4036697247706422
+B2-Instance Norm+B3,42,transistor,blur,intensité 2,intensité 1,1.0,1.0,0.5714285714285714
+B2-Instance Norm+B3,42,transistor,blur,intensité 2,même intensité,0.07142857142857142,0.6071428571428571,0.7083333333333334
+B2-Instance Norm+B3,42,transistor,blur,intensité 3,intensité 1,1.0,1.0,0.5714285714285714
+B2-Instance Norm+B3,42,transistor,blur,intensité 3,même intensité,0.023809523809523808,0.5357142857142857,0.6818181818181818
+B2-Instance Norm+B3,42,transistor,perspective,intensité 2,intensité 1,0.0,0.9642857142857143,0.9818181818181818
+B2-Instance Norm+B3,42,transistor,perspective,intensité 2,même intensité,0.0,0.9642857142857143,0.9818181818181818
+B2-Instance Norm+B3,42,transistor,perspective,intensité 3,intensité 1,0.023809523809523808,0.9642857142857143,0.9642857142857143
+B2-Instance Norm+B3,42,transistor,perspective,intensité 3,même intensité,0.023809523809523808,0.9285714285714286,0.9454545454545454

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LightShift · Banc d'inspection</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D2A33'/%3E%3Crect x='8' y='7' width='16' height='3' rx='1.5' fill='%23F2B33D'/%3E%3Cpath d='M16 13l6 3.5v7L16 27l-6-3.5v-7z' fill='%23E6EAEC'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjb25lIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjJCMzNEIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGMkIzM0QiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTIiIGZpbGw9IiMxRDJBMzMiLz48cGF0aCBkPSJNODYgNTggTDE1NCA1OCBMMTk2IDIxMCBMNDQgMjEwIFoiIGZpbGw9InVybCgjY29uZSkiLz48cmVjdCB4PSI3OCIgeT0iNDQiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiNGMkIzM0QiLz48cmVjdCB4PSI1OCIgeT0iOTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNGRkYxRDEiLz48cmVjdCB4PSIxMDIiIHk9IjkyIiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRjdFQkQzIi8+PHJlY3QgeD0iMTQ2IiB5PSI5MiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjU4IiB5PSIxMzYiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNGNUU5RDIiLz48cmVjdCB4PSIxMDIiIHk9IjEzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjE0NiIgeT0iMTM2IiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRENFMUU0Ii8+PHJlY3QgeD0iMTQzIiB5PSIxMzMiIHdpZHRoPSI0MiIgaGVpZ2h0PSI0MiIgcng9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M4MzcyRCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iNTgiIHk9IjE4MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjEwMiIgeT0iMTgwIiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRENFMUU0Ii8+PHJlY3QgeD0iMTQ2IiB5PSIxODAiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNDRUQ2REIiLz48L3N2Zz4=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
@@ -43,7 +43,8 @@
     display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
     padding: 18px clamp(16px, 4vw, 40px); background: var(--panel); border-bottom: 1px solid var(--line);
   }
-  .brand { display: flex; align-items: baseline; gap: 12px; margin-right: auto; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+  .brand-logo { width: 34px; height: 34px; flex: none; }
   .brand h1 {
     margin: 0; font-size: 1.55rem; line-height: 1; font-weight: 850; letter-spacing: -0.01em;
     font-variation-settings: "wdth" 125;
@@ -345,6 +346,12 @@
   .history-list li[data-verdict="pass"] img { border-color: var(--pass); }
   .history-list li[data-verdict="fail"] img { border-color: var(--fail); }
   .history-empty { color: var(--ink-soft); font-size: .94rem; margin: 8px 0 0; }
+  .monitor { margin-top: 8px; }
+  .mon-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 16px 0; }
+  .mon-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 16px; }
+  .mon-card p { margin: 0; color: var(--ink-soft); font-size: .86rem; }
+  .mon-card strong { display: block; font-size: 1.6rem; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .mon-card small { color: var(--ink-soft); }
   .history-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
   .history-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .history-actions a.btn { text-decoration: none; }
@@ -374,6 +381,7 @@
 
 <header class="topbar">
   <div class="brand">
+    <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjb25lIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjJCMzNEIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGMkIzM0QiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTIiIGZpbGw9IiMxRDJBMzMiLz48cGF0aCBkPSJNODYgNTggTDE1NCA1OCBMMTk2IDIxMCBMNDQgMjEwIFoiIGZpbGw9InVybCgjY29uZSkiLz48cmVjdCB4PSI3OCIgeT0iNDQiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiNGMkIzM0QiLz48cmVjdCB4PSI1OCIgeT0iOTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNGRkYxRDEiLz48cmVjdCB4PSIxMDIiIHk9IjkyIiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRjdFQkQzIi8+PHJlY3QgeD0iMTQ2IiB5PSI5MiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjU4IiB5PSIxMzYiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNGNUU5RDIiLz48cmVjdCB4PSIxMDIiIHk9IjEzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjE0NiIgeT0iMTM2IiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRENFMUU0Ii8+PHJlY3QgeD0iMTQzIiB5PSIxMzMiIHdpZHRoPSI0MiIgaGVpZ2h0PSI0MiIgcng9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M4MzcyRCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iNTgiIHk9IjE4MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjEwMiIgeT0iMTgwIiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRENFMUU0Ii8+PHJlY3QgeD0iMTQ2IiB5PSIxODAiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNDRUQ2REIiLz48L3N2Zz4=" alt="" width="34" height="34">
     <h1>LightShift</h1>
     <p>Contrôle qualité qui ne se laisse pas tromper par la lumière</p>
   </div>
@@ -382,7 +390,11 @@
 </header>
 
 <nav class="views" aria-label="Vues">
-  <a href="#banc" data-view="banc" aria-current="page">Banc d'inspection</a>
+  <a href="#inspection" data-view="inspection" aria-current="page">Inspection</a>
+  <a href="#recalibration" data-view="recalibration">Recalibration</a>
+  <a href="#derive" data-view="derive">Dérive des scores</a>
+  <a href="#historique" data-view="historique">Historique</a>
+  <a href="#surveillance" data-view="surveillance">Surveillance</a>
   <a href="#etude" data-view="etude">Résultats de l'étude</a>
 </nav>
 
@@ -395,7 +407,7 @@
 <main id="view-banc">
   <div class="banner" id="banner" role="alert"></div>
 
-  <section class="bench">
+  <section class="bench" data-tab="inspection">
     <!-- ---------------------------------------------------------- cabine -->
     <div>
       <div class="booth">
@@ -499,7 +511,7 @@
   </section>
 
   <!-- ---------------------------------------------------------- côte à côte -->
-  <section class="duo" aria-labelledby="duoTitle">
+  <section class="duo" data-tab="inspection" aria-labelledby="duoTitle">
     <h2 id="duoTitle">Les trois méthodes sur la même pièce</h2>
     <p class="hint">Même photo, même lumière. B3 garde le modèle d'origine et recalcule seulement la limite pour cette lumière ; LightShift est la méthode retenue sur la validation.</p>
     <div class="duo-grid">
@@ -522,7 +534,7 @@
   </section>
 
   <!-- ---------------------------------------------------------- dérive -->
-  <section class="drift" aria-labelledby="driftTitle">
+  <section class="drift" data-tab="derive" aria-labelledby="driftTitle">
     <div class="drift-head">
       <div>
         <h2 id="driftTitle">Comment le score dérive avec la lumière</h2>
@@ -548,7 +560,7 @@
   <!-- ---------------------------------------------------------- étude -->
 
   <!-- ---------------------------------------------------------- recalibration -->
-  <section class="recal" aria-labelledby="recalTitle">
+  <section class="recal" data-tab="recalibration" aria-labelledby="recalTitle">
     <div class="recal-why">
       <h2 id="recalTitle">Recalibrer pour une nouvelle lumière</h2>
       <p>Quand la lumière change, même une pièce parfaite peut paraître suspecte. Plutôt que de réentraîner le modèle, on lui montre quelques pièces saines sous la nouvelle lumière et il ajuste sa limite.</p>
@@ -560,6 +572,7 @@
     </div>
     <div class="panel">
       <div class="recal-light"><span class="swatch" id="recalSwatch"></span><span id="recalLightLabel">Lumière : normale</span></div>
+          <p class="hint" style="margin:6px 0 0">Pour changer de lumière, utilisez la console « Lumière de l'atelier » de l'onglet <a href="#inspection">Inspection</a>.</p>
 
       <div class="field">
         <span>Pièces saines à utiliser</span>
@@ -595,7 +608,7 @@
   </section>
 
   <!-- ---------------------------------------------------------- historique -->
-  <section class="history" aria-labelledby="histTitle">
+  <section class="history" data-tab="historique" aria-labelledby="histTitle">
     <div class="history-head">
       <h2 id="histTitle">Pièces inspectées</h2>
       <div class="history-actions">
@@ -616,6 +629,20 @@
         <p class="hint">Chaque pièce est analysée par les trois méthodes. Sous chaque verdict, la limite utilisée et d'où elle vient.</p>
         <div class="table-scroll" id="logTable"></div>
       </div>
+    </div>
+  </section>
+  <!-- ---------------------------------------------------------- surveillance -->
+  <section class="monitor" data-tab="surveillance" aria-labelledby="monTitle">
+    <div class="history-head">
+      <h2 id="monTitle">Surveillance du service</h2>
+      <p class="hint" id="monUpdated"></p>
+    </div>
+    <p class="hint">État du modèle et compteurs lus en direct dans l'API (<code>/health</code> et <code>/metrics</code>), mis à jour toutes les 5 secondes.</p>
+    <div class="mon-cards" id="monCards"></div>
+    <div class="panel log">
+      <h3>Limites actives, par méthode et par pièce</h3>
+      <p class="hint">« d'origine » : limite apprise sous la lumière normale ; « recalibrée » : limite B3 calculée par l'opérateur.</p>
+      <div class="table-scroll" id="monThresholds"></div>
     </div>
   </section>
 </main>
@@ -702,6 +729,18 @@
     <div class="panel"><div class="table-scroll" id="etCost"><p class="pending">Chargement…</p></div></div>
   </section>
 
+  <section aria-labelledby="etExtraTitle">
+    <h2 id="etExtraTitle">Et sur d'autres pièces ?</h2>
+    <p class="hint">Méthode figée (aucun nouveau réglage), testée sur trois catégories jamais utilisées dans l'étude. Graine 42, lumières modifiées (hypothèse H10).</p>
+    <div class="panel"><div class="table-scroll" id="etExtra"><p class="pending">Chargement…</p></div></div>
+  </section>
+
+  <section aria-labelledby="etCmpTitle">
+    <h2 id="etCmpTitle">Face aux autres méthodes : DUA et STFPM</h2>
+    <p class="hint">Comparaisons demandées par le sujet : une méthode d'adaptation récente (DUA, CVPR 2022) et un modèle de nature différente (STFPM, élève-professeur). Graine 42, mêmes images, lumières modifiées.</p>
+    <div class="panel"><div class="table-scroll" id="etCmp"><p class="pending">Chargement…</p></div></div>
+  </section>
+
   <section aria-labelledby="etAd2Title">
     <h2 id="etAd2Title">De vraies photos sous plusieurs lumières : MVTec AD 2</h2>
     <p class="hint">Banque et limite apprises sous la lumière normale, jamais réglées sur ces images (protocole figé avant le calcul : docs/MVTEC_AD2.md).</p>
@@ -776,8 +815,9 @@
       state.calibPool = h.calibration_pool || {};
       updateRecalHint();
       if (h.status !== "ok") { st.dataset.state = "down"; st.lastElementChild.textContent = "Modèle indisponible"; showBanner("Le modèle n'est pas chargé (fichiers du modèle manquants). Les analyses sont impossibles pour l'instant."); }
-      else if (h.model_backend === "mock") { st.dataset.state = "demo"; st.lastElementChild.textContent = "Modèle de démonstration"; st.title = "Les scores sont simulés : le vrai PatchCore n'est pas encore branché."; }
-      else { st.dataset.state = "ok"; st.lastElementChild.textContent = "PatchCore connecté"; }
+      else if (h.model_backend === "mock") { st.dataset.state = "demo"; st.lastElementChild.textContent = "Modèle de démonstration"; st.title = "Les scores sont simulés : le vrai PatchCore n'est pas encore branché.";
+        showBanner("Mode démonstration : les vrais modèles de l'étude n'ont pas été trouvés. Placez les artefacts dans results/protocol/artifacts (ou indiquez leur dossier avec PROTOCOL_DIR), installez torch et timm, puis relancez : l'application les chargera toute seule (voir app/README.md)."); }
+      else { st.dataset.state = "ok"; st.lastElementChild.textContent = h.model_backend === "protocol" ? "Vrais modèles de l'étude" : "PatchCore connecté"; }
     } catch {
       st.dataset.state = "down"; st.lastElementChild.textContent = "Serveur injoignable";
       showBanner("Le serveur ne répond pas. Lancez l'API avec : python -m uvicorn app.api.main:app");
@@ -1525,6 +1565,29 @@
         + (hasCpu ? "" : `<p class="pending">Processeur pas encore mesuré : python -m src.protocol.latency_cpu (voir app/README.md).</p>`)
         + src("results/protocol/summary/summary_costs.csv"));
     } catch { missing("etCost", "Fichier indisponible."); }
+    // nouvelles catégories (méthode figée)
+    try {
+      const d = (await csv("extra_by_category")).filter((r) => r.role === "test" && three.includes(r.method));
+      const cats = [...new Set(d.map((r) => r.category))];
+      const CN = { bottle: "Bouteille (bottle)", tile: "Carrelage (tile)", wood: "Bois (wood)" };
+      fill("etExtra", table(["Méthode", "Défauts trouvés", "Fausses alertes", "F1", "AUROC"], cats.flatMap((c) => [{ group: CN[c] || c },
+        ...three.map((m) => d.find((r) => r.category === c && r.method === m)).filter(Boolean).map((r) => ({ sel: r.method === sel,
+          cells: [methodName(r.method, sel), P(r.recall_mean), P(r.fpr_mean), N(r.f1_mean), N(r.auroc_mean)] }))]), { num: [1, 2, 3, 4] })
+        + src("results/protocol_extra/summary/summary_by_category.csv"));
+    } catch { missing("etExtra", "Calcul pas encore fait : notebooks/categories_kaggle.ipynb."); }
+    // comparaisons DUA / STFPM
+    try {
+      const [d, t] = await Promise.all([csv("comparaisons"), csv("comparaisons_auroc")]);
+      const au = Object.fromEntries(t.map((r) => [r.method, r.auroc_mean]));
+      const NM = { "B2-DUA": "DUA", "B2-DUA+B3": "DUA + B3", "STFPM": "STFPM", "STFPM+B3": "STFPM + B3" };
+      const keep = ["Vanilla", "B3", sel, "B2-DUA", "B2-DUA+B3", "STFPM", "STFPM+B3"];
+      const ci = (r, k) => `${P(r[k])}<small>${P(r[k + "_ci_low"])} à ${P(r[k + "_ci_high"])}</small>`;
+      fill("etCmp", table(["Méthode", "Défauts trouvés", "Fausses alertes", "F1", "AUROC", "F1 face au modèle d'origine"],
+        keep.map((m) => d.find((r) => r.method === m)).filter(Boolean).map((r) => ({ sel: r.method === sel,
+          cells: [NM[r.method] || methodName(r.method, sel), ci(r, "recall"), ci(r, "fpr"), N(r.f1), N(au[r.method]),
+            r.delta_f1_vs_Vanilla ? (+r.delta_f1_vs_Vanilla > 0 ? "+" : "") + N(r.delta_f1_vs_Vanilla) : "–"] })), { num: [1, 2, 3, 4, 5] })
+        + src("results/comparaisons/ (graine 42, intervalles bootstrap à 95 %)"));
+    } catch { missing("etCmp", "Calcul pas encore fait : notebooks/comparaisons_kaggle.ipynb."); }
     // 11. MVTec AD 2
     try {
       const d = await csv("ad2_bootstrap");
@@ -1534,6 +1597,15 @@
       fill("etAd2", table(["Méthode", "Défauts trouvés", "Fausses alertes", "F1"], Object.keys(DEC).flatMap((dn) => [{ group: DEC[dn] },
         ...Object.keys(V).map((v) => { const g = (m) => d.find((r) => r.decision === dn && r.variant === v && r.metric === m);
           return g("f1") ? { sel: v === "instance_norm", cells: [V[v], cell(g("recall")), cell(g("fpr")), cell(g("f1"))] } : null; }).filter(Boolean)]), { num: [1, 2, 3] })
+        + (() => {
+          const g = (v) => d.find((r) => r.decision === "origine" && r.variant === v && r.metric === "f1");
+          const IN = g("instance_norm"), b1 = g("b1"); if (!IN || !IN.delta_vs_vanilla) return "";
+          const D = (r) => `${(+r.delta_vs_vanilla).toFixed(3).replace(".", ",")} [${(+r.delta_low).toFixed(3).replace(".", ",")} ; ${(+r.delta_high).toFixed(3).replace(".", ",")}]`;
+          const worse = +IN.delta_high < 0;
+          return `<p><span class="verdict-chip" data-v="${worse ? "ko" : "mid"}">${worse ? "Résultat défavorable" : "Pas de gain établi"}</span>
+            Sous vrais éclairages, F1 de B2-Instance Norm face au modèle d'origine : ${D(IN)}${b1 ? ` ; B1 : ${D(b1)}` : ""}.
+            Nos gains valent pour des changements de lumière globaux, pas pour tout éclairage réel (docs/MVTEC_AD2.md).</p>`;
+        })()
         + src("results/mvtec_ad2/bootstrap.csv (tous les éclairages modifiés réunis, intervalles bootstrap à 95 %)"));
     } catch { missing("etAd2", "Calcul en cours sur Kaggle (notebooks/mvtec_ad2_kaggle.ipynb) : les résultats s'afficheront ici."); }
     // 12. vérification de l'application
@@ -1545,12 +1617,46 @@
     } catch { missing("etVer", "Pas encore lancé avec les vrais modèles : python -m src.protocol.verify_app (voir app/README.md)."); }
   }
 
+  const TABS = ["inspection", "recalibration", "derive", "historique", "surveillance", "etude"];
+  let monTimer = null;
   function showView() {
-    const v = location.hash === "#etude" ? "etude" : "banc";
-    $("view-banc").hidden = v !== "banc"; $("steps").hidden = v !== "banc"; $("categories").hidden = v !== "banc";
-    $("view-etude").hidden = v !== "etude";
+    const h = location.hash.replace("#", "");
+    const v = TABS.includes(h) ? h : (h === "banc" ? "inspection" : "inspection");
+    const bench = v !== "etude";
+    $("view-banc").hidden = !bench; $("view-etude").hidden = bench;
+    $("steps").hidden = !["inspection", "recalibration", "derive"].includes(v);
+    $("categories").hidden = !["inspection", "recalibration", "derive", "surveillance"].includes(v);
+    document.querySelectorAll("#view-banc [data-tab]").forEach((sec) => (sec.hidden = sec.dataset.tab !== v));
     document.querySelectorAll(".views a").forEach((a) => (a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+    clearInterval(monTimer);
     if (v === "etude") loadEtude();
+    if (v === "historique") refreshLog();
+    if (v === "surveillance") { refreshMonitor(); monTimer = setInterval(refreshMonitor, 5000); }
+    if (v === "derive" && !state.image) { $("driftEmpty").hidden = false; $("driftEmpty").textContent = "Posez d'abord une pièce dans l'onglet Inspection, puis revenez mesurer sa dérive."; }
+    window.scrollTo(0, 0);
+  }
+  async function refreshMonitor() {
+    try { await renderMonitor(); } catch (e) { console.error("surveillance", e); }
+  }
+  async function renderMonitor() {
+    let h, m;
+    try { [h, m] = await Promise.all([api("/health"), api("/metrics")]); } catch { $("monCards").innerHTML = `<p class="pending">Serveur injoignable.</p>`; return; }
+    const BK = { protocol: "Vrais modèles de l'étude", patchcore: "PatchCore (anomalib)", mock: "Modèle de démonstration" };
+    const card = (t, v, sub) => `<div class="mon-card"><p>${t}</p><strong>${v}</strong><small>${sub || ""}</small></div>`;
+    const d = m.decisions || {};
+    $("monCards").innerHTML = [
+      card("Modèle chargé", h.model_loaded ? "Oui" : "Non", `${BK[h.model_backend] || h.model_backend} · ${esc(h.model_version || "")}`),
+      card("Analyses", m.predict_requests, `${m.predict_errors} erreur(s)`),
+      card("Rejets", d.anomaly || 0, `${d.normal || 0} pièce(s) conforme(s)`),
+      card("Temps médian", m.latency_ms.p50 == null ? "–" : `${Math.round(m.latency_ms.p50)} ms`, `95 % sous ${m.latency_ms.p95 == null ? "–" : Math.round(m.latency_ms.p95) + " ms"}`),
+      card("Recalibrations", m.calibrations, "depuis le démarrage"),
+    ].join("");
+    const SRC = { default: "d'origine", calibrated: "recalibrée", auto: "B3 pour la lumière", unavailable: "indisponible" };
+    const cats = Object.keys(CATEGORIES), meths = ["baseline", "b3", "lightshift"];
+    $("monThresholds").innerHTML = `<table><thead><tr><th>Pièce</th>${meths.map((x) => `<th>${METHOD_LABEL[x]}</th>`).join("")}</tr></thead><tbody>` +
+      cats.map((c) => `<tr><td>${CATEGORIES[c]}</td>${meths.map((x) => { const t = (m.thresholds || {})[`${x}:${c}`];
+        return `<td>${t && t.threshold != null ? `${(+t.threshold).toFixed(3).replace(".", ",")} <small>${SRC[t.source] || t.source}</small>` : "–"}</td>`; }).join("")}</tr>`).join("") + "</tbody></table>";
+    $("monUpdated").textContent = `Mis à jour à ${new Date().toLocaleTimeString("fr-FR")}`;
   }
   window.addEventListener("hashchange", showView);
 

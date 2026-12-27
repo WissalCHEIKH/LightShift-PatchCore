@@ -2487,7 +2487,15 @@
   ],
   "qr6_hypotheses": {
     "H9": "réfutée (critère : rappel plus bas d'au moins 0.05 dans les deux catégories)",
-    "H8": "pas encore calculé"
+    "H8": "réfutée (critère de réfutation : gain d'AUROC > +0.005 sous les deux décalages)"
+  },
+  "extra_categories": {
+    "categories": [
+      "bottle",
+      "tile",
+      "wood"
+    ],
+    "H10": "non réfutée"
   },
   "categories_evaluated": [
     "carpet",

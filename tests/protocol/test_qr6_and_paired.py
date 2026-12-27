@@ -86,6 +86,10 @@ def runs(tmp_path_factory):
     run_protocol.main(["--config", str(cfg_path), "--device", "cpu", "--shifts", "blur", "perspective",
                        "--variants", "instance_norm", "--b1-variants", "--out", str(tmp / "protocol_qr6")])
     analyze_protocol.main(["--config", str(cfg_path), "--results", str(tmp / "protocol_qr6")])
+    run_protocol.main(["--config", str(cfg_path), "--device", "cpu", "--variants", "instance_norm", "--b1-variants",
+                       "--out", str(tmp / "protocol_extra")])
+    analyze_protocol.main(["--config", str(cfg_path), "--results", str(tmp / "protocol_extra"),
+                           "--fixed-method", "B2-Instance Norm+B3"])
     analyze_protocol.main(["--config", str(cfg_path), "--results", str(tmp / "protocol")])
     return tmp
 
@@ -114,3 +118,13 @@ def test_cpu_latency_goes_into_the_cost_table(runs):
     costs = pd.read_csv(runs / "protocol" / "summary" / "summary_costs.csv")
     assert costs.set_index("variant").loc["vanilla", "latency_cpu_p50_ms"] > 0
     assert "Latence processeur p50" in (runs / "protocol" / "summary" / "REPORT.md").read_text()
+
+
+def test_extra_categories_use_the_fixed_method_and_feed_section_17(runs):
+    extra = json.loads((runs / "protocol_extra" / "summary" / "study_summary.json").read_text())
+    assert extra["selected_method"] == "B2-Instance Norm+B3"
+    report = (runs / "protocol" / "summary" / "REPORT.md").read_text()
+    sec = report[report.index("## 17."):report.index("## Limites")]
+    assert "H10 :" in sec and "Pas encore calculé" not in sec
+    main = json.loads((runs / "protocol" / "summary" / "study_summary.json").read_text())
+    assert main["extra_categories"]["H10"] in {"réfutée", "non réfutée"}

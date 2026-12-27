@@ -60,11 +60,13 @@ Même code pour les trois calculs (commit `d3cd892`), GPU Tesla T4, 16 éclairag
 - Suivi MLflow : les 42 runs (14 méthodes × 3 graines) et leur synthèse importés depuis `results/protocol`
   (`python -m src.protocol.mlflow_log`).
 
-## 27 décembre 2026 : validation externe MVTec AD 2 (en cours)
+## 27 décembre 2026 : validation externe MVTec AD 2
 
 - Protocole et hypothèses A1 à A4 écrits **avant** le calcul (`docs/MVTEC_AD2.md`) ; sheet_metal et fruit_jelly,
   graine 42, modèle inchangé.
-- Calcul lancé sur Kaggle (`notebooks/mvtec_ad2_kaggle.ipynb`) ; résultats attendus dans `results/mvtec_ad2/`.
+- Calcul fait sur Kaggle (GPU T4, `notebooks/mvtec_ad2_kaggle.ipynb`) ; résultats dans `results/mvtec_ad2/`.
+- Verdicts : A1, A2, A3 réfutées, A4 réfutée en partie. Résultat défavorable : sous vrais éclairages, Vanilla reste
+  le meilleur ; B2-Instance Norm (ΔF1 −0,113) et B1 (−0,045) dégradent, surtout par des défauts manqués.
 
 ## 27 décembre 2026 (soir) : points du sujet encore ouverts, ajoutés à l'analyse existante
 
@@ -76,6 +78,32 @@ Même code pour les trois calculs (commit `d3cd892`), GPU Tesla T4, 16 éclairag
 - Flou et perspective ajoutés aux décalages (`--shifts blur perspective`) ; calcul à lancer avec
   `notebooks/qr6_kaggle.ipynb`.
 - `src.protocol.latency_cpu` : latence sur processeur avec les artefacts de l'étude, ajoutée au tableau des coûts.
+
+## 27 décembre 2026 (soir) : généralisation à bottle, tile et wood
+
+- Calcul sur Kaggle (GPU T4, graine 42, méthode figée) ; résultats dans `results/protocol_extra/`, partitions dans
+  `data/splits/seed_42/{bottle,tile,wood}.csv`, repris en section 17 de `REPORT.md`.
+- H10 non réfutée : F1 0,978 (B3 seul 0,953, Vanilla 0,897), FPR 0,090 (Vanilla 0,701) ; ΔF1 face à B3 +0,025 [+0,019 ; +0,031].
+
+## 27 décembre 2026 (soir) : QR6, flou et perspective
+
+- Calcul sur Kaggle (GPU T4, graine 42) ; résultats dans `results/protocol_qr6/`, repris en section 16 de `REPORT.md`.
+- H8 réfutée : Instance Norm gagne +0,066 (flou) et +0,076 (perspective) d'AUROC à l'intensité 3. Mais ces décalages font
+  chuter le classement de tous les modèles (AUROC de Vanilla 0,774 sous flou) : la recalibration ne suffit plus.
+
+## 27 décembre 2026 (soir) : comparaisons DUA et STFPM
+
+- Calcul sur Kaggle (GPU T4) : DUA 34 min, STFPM 12 min (100 époques) ; résultats dans `results/protocol_dua/`, `results/stfpm/` et
+  `results/comparaisons/`.
+- La méthode retenue dépasse DUA (ΔF1 −0,054 pour DUA, −0,118 pour DUA + B3, face à elle) et STFPM (−0,153 ; −0,283 avec B3),
+  intervalles bootstrap hors de 0.
+
+## 27 décembre 2026 (soir) : extension à 3 nouvelles catégories
+
+- Hypothèse H10 écrite **avant** le calcul (`docs/HYPOTHESES.md`) : bottle, tile, wood, graine 42, méthode figée
+  (B2-Instance Norm + B3), aucun nouveau réglage.
+- `analyze_protocol --fixed-method` impose la méthode au lieu de la rechoisir ; résultats repris en section 17.
+- Calcul : `notebooks/categories_kaggle.ipynb`.
 
 ## Application, état au 27 décembre 2026
 

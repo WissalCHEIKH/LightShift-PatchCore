@@ -1,0 +1,132 @@
+{
+  "config": {
+    "data": {
+      "root": "/kaggle/input/datasets/ipythonx/mvtec-ad",
+      "categories": [
+        "metal_nut",
+        "screw",
+        "transistor",
+        "carpet"
+      ],
+      "image_size": 256
+    },
+    "splits": {
+      "out_dir": "data/splits",
+      "seeds": [
+        42
+      ],
+      "train_good": {
+        "bank": 0.6,
+        "adapt": 0.2,
+        "calibration": 0.2
+      },
+      "test": {
+        "validation": 0.3,
+        "test": 0.7
+      }
+    },
+    "shifts": {
+      "names": [
+        "brightness",
+        "contrast",
+        "gamma",
+        "color_temperature",
+        "shading"
+      ],
+      "severities": [
+        1,
+        2,
+        3
+      ],
+      "include_clean": true
+    },
+    "patchcore": {
+      "backbone": "wide_resnet50_2.tv_in1k",
+      "pretrained": true,
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "coreset_ratio": 0.1,
+      "coreset_projection_dim": 128,
+      "map_sigma": 4
+    },
+    "b2": {
+      "variants": [
+        "dua"
+      ],
+      "coral_reg": 0.01
+    },
+    "b1": {
+      "variants": [],
+      "copies": 2,
+      "families": [
+        "brightness",
+        "contrast",
+        "gamma",
+        "color_temperature",
+        "shading"
+      ]
+    },
+    "decision": {
+      "alpha": 0.1,
+      "n_curve": [
+        0,
+        1,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "n_curve_draws": 50,
+      "selection_fpr_margin": 0.05
+    },
+    "statistics": {
+      "bootstrap": 2000,
+      "confidence": 0.95,
+      "au_pro_fpr_limit": 0.3
+    },
+    "costs": {
+      "latency_warmup": 5,
+      "latency_repeats": 30
+    },
+    "output": {
+      "dir": "results/protocol_dua"
+    }
+  },
+  "conditions": [
+    "clean",
+    "brightness_s1",
+    "brightness_s2",
+    "brightness_s3",
+    "contrast_s1",
+    "contrast_s2",
+    "contrast_s3",
+    "gamma_s1",
+    "gamma_s2",
+    "gamma_s3",
+    "color_temperature_s1",
+    "color_temperature_s2",
+    "color_temperature_s3",
+    "shading_s1",
+    "shading_s2",
+    "shading_s3"
+  ],
+  "split_fingerprints": {
+    "seed_42/metal_nut": "e9311d00e42d25077da780423d7b3afe8bbd8950748d5e0e0681e441d0850736",
+    "seed_42/screw": "e53f1612d2ccbed23b00065fd8a02c118705f21e6e3bf04d92ac1bf663aae26c",
+    "seed_42/transistor": "40c6d3bb4b1f9fbfe5bbc6ba8f99669fd3dceda8e0c254d011f31a89108b5cd0",
+    "seed_42/carpet": "e34bf3cfdf582975b98e5f3fa79f094471d4fa5680dd476376bec8a9bc7deed2"
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.30",
+  "git_commit": "0d796e21c8d3df784e5729fe606c173a77e69936",
+  "peak_ram_mb": 2399.59375,
+  "peak_gpu_mb": 2450.03564453125,
+  "duration_minutes": 33.9
+}

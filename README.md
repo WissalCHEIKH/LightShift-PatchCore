@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/logo_lightshift_complet.svg" alt="LightShift-PatchCore" width="420"></p>
+
 # LightShift-PatchCore
 
 Détection d'anomalies industrielles (PatchCore, MVTec AD) **robuste aux changements d'éclairage**.
@@ -70,9 +72,15 @@ Ce qu'il faut retenir :
   infinie ; à n = 20, le 90ᵉ centile du FPR reste à 0,50 pour B3 seul, 0,21 pour la méthode retenue.
 - **Tests appariés** (Wilcoxon sur les 180 blocs, correction de Holm) : les 8 écarts testés, dont le gain de la
   méthode retenue sur B3 (F1 meilleur dans 71 % des blocs, FPR plus bas dans 86 %), ont p < 0,001.
+- **Comparaisons du sujet (§4.3)**, graine 42 : la méthode retenue (F1 0,938) dépasse DUA, méthode d'adaptation
+  récente (0,885 ; 0,820 avec B3), et STFPM, modèle élève-professeur (0,785 ; 0,655 avec B3), intervalles hors de 0
+  (`results/comparaisons/COMPARAISONS.md`).
+- **Généralisation** (méthode figée, sans nouveau réglage) sur bottle, tile et wood, jamais utilisées : FPR 0,701 → 0,090,
+  F1 0,978 contre 0,953 pour B3 seul (ΔF1 +0,025 [+0,019 ; +0,031]) ; H10 non réfutée.
 - **QR6, anomalies logiques** : l'hypothèse H9 est réfutée ; l'écrou retourné reste trouvé à 100 %, le transistor
-  déplacé à 91,4 % contre 93,4 % pour les autres défauts du transistor. Flou et perspective :
-  `notebooks/qr6_kaggle.ipynb` (hypothèse H8, écrite avant le calcul).
+  déplacé à 91,4 % contre 93,4 % pour les autres défauts du transistor. **Flou et perspective** (graine 42) : ces
+  décalages cassent le classement (AUROC de Vanilla 0,989 → 0,774 sous flou, 0,893 sous perspective) ; Instance Norm aide quand
+  même (+0,066 et +0,076 d'AUROC à l'intensité 3 : H8 réfutée) mais ne rattrape pas la perte (rappel 0,650 sous flou).
 - **Limite de B3** : calibrée sous l'intensité 1 puis utilisée sous l'intensité 3, B3 atteint 0,87 de FPR (0,23 si
   on recalibre) : il faut recalibrer à chaque changement de lumière.
 - **Résultats défavorables** : AdaBN dégrade les résultats ; Flat-field n'aide pas et coûte +24 % de latence ;
@@ -122,6 +130,10 @@ python -m src.protocol.ablations
 python -m src.protocol.run_protocol --seeds 42 --shifts blur perspective --variants instance_norm --b1-variants --out results/protocol_qr6
 python -m src.protocol.analyze_protocol --results results/protocol_qr6 && python -m src.protocol.analyze_protocol
 
+# 3 nouvelles catégories (bottle, tile, wood), méthode figée, section 17 du rapport principal (hypothèse H10)
+python -m src.protocol.run_protocol --seeds 42 --categories bottle tile wood --variants instance_norm --b1-variants --out results/protocol_extra
+python -m src.protocol.analyze_protocol --results results/protocol_extra --fixed-method "B2-Instance Norm+B3" && python -m src.protocol.analyze_protocol
+
 # QR5 sur processeur, avec les vrais modèles (repris dans le tableau des coûts)
 python -m src.protocol.latency_cpu --data-root data/raw/mvtec_anomaly_detection
 
@@ -170,8 +182,10 @@ notebooks/mvtec_ad2_kaggle.ipynb   validation sous vrais éclairages (MVTec AD 2
 
 ## Limites
 
-Quatre catégories (trois objets, une texture) ; éclairages synthétiques, pas encore de
-validation sous éclairage réel (MVTec AD 2) ; les graines font varier à la fois le découpage et le
+Quatre catégories (trois objets, une texture) ; éclairages synthétiques dans l'étude principale ; sous
+**éclairage réel (MVTec AD 2, 2 catégories, 1 graine), aucune de nos briques n'aide** : B2-Instance Norm fait
+perdre des défauts (ΔF1 = −0,113 [−0,190 ; −0,039]), B1 aussi (−0,045), Vanilla reste le meilleur ; nos gains
+valent pour des changements de lumière globaux (`docs/MVTEC_AD2.md`) ; les graines font varier à la fois le découpage et le
 coreset ; les 15 éclairages réutilisent les mêmes images d'origine ; les augmentations de B1
 ressemblent aux éclairages testés (d'où l'ablation « sans la famille testée ») ; pas encore de
 comparaison avec un autre type de modèle (EfficientAD, Reverse Distillation) ni d'adaptateur B4.
@@ -184,3 +198,7 @@ comparaison avec un autre type de modèle (EfficientAD, Reverse Distillation) ni
 - Li et al., *Revisiting Batch Normalization for Practical Domain Adaptation* (AdaBN), 2016.
 - Sun & Saenko, *Deep CORAL*, ECCV 2016.
 - Heckler-Kram et al., *The MVTec AD 2 Dataset*, IJCV 2026.
+
+## Rapport
+
+Le rapport final (PDF et sources LaTeX) est dans [`docs/rapport/`](docs/rapport/).

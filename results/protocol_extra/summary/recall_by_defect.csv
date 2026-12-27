@@ -1,0 +1,79 @@
+category,defect_type,method,lighting,recall,logical
+bottle,broken_large,B2-Instance Norm+B3,modifié,1.0,False
+bottle,broken_large,B2-Instance Norm+B3,origine,1.0,False
+bottle,broken_large,B3,modifié,0.9666666666666667,False
+bottle,broken_large,B3,origine,1.0,False
+bottle,broken_large,Vanilla,modifié,1.0,False
+bottle,broken_large,Vanilla,origine,1.0,False
+bottle,broken_small,B2-Instance Norm+B3,modifié,1.0,False
+bottle,broken_small,B2-Instance Norm+B3,origine,1.0,False
+bottle,broken_small,B3,modifié,0.9288888888888889,False
+bottle,broken_small,B3,origine,1.0,False
+bottle,broken_small,Vanilla,modifié,1.0,False
+bottle,broken_small,Vanilla,origine,1.0,False
+bottle,contamination,B2-Instance Norm+B3,modifié,1.0,False
+bottle,contamination,B2-Instance Norm+B3,origine,1.0,False
+bottle,contamination,B3,modifié,0.9066666666666666,False
+bottle,contamination,B3,origine,1.0,False
+bottle,contamination,Vanilla,modifié,1.0,False
+bottle,contamination,Vanilla,origine,1.0,False
+tile,crack,B2-Instance Norm+B3,modifié,1.0,False
+tile,crack,B2-Instance Norm+B3,origine,1.0,False
+tile,crack,B3,modifié,1.0,False
+tile,crack,B3,origine,1.0,False
+tile,crack,Vanilla,modifié,1.0,False
+tile,crack,Vanilla,origine,1.0,False
+tile,glue_strip,B2-Instance Norm+B3,modifié,1.0,False
+tile,glue_strip,B2-Instance Norm+B3,origine,1.0,False
+tile,glue_strip,B3,modifié,1.0,False
+tile,glue_strip,B3,origine,1.0,False
+tile,glue_strip,Vanilla,modifié,1.0,False
+tile,glue_strip,Vanilla,origine,1.0,False
+tile,gray_stroke,B2-Instance Norm+B3,modifié,1.0,False
+tile,gray_stroke,B2-Instance Norm+B3,origine,1.0,False
+tile,gray_stroke,B3,modifié,1.0,False
+tile,gray_stroke,B3,origine,1.0,False
+tile,gray_stroke,Vanilla,modifié,1.0,False
+tile,gray_stroke,Vanilla,origine,1.0,False
+tile,oil,B2-Instance Norm+B3,modifié,1.0,False
+tile,oil,B2-Instance Norm+B3,origine,1.0,False
+tile,oil,B3,modifié,1.0,False
+tile,oil,B3,origine,1.0,False
+tile,oil,Vanilla,modifié,1.0,False
+tile,oil,Vanilla,origine,1.0,False
+tile,rough,B2-Instance Norm+B3,modifié,0.9939393939393939,False
+tile,rough,B2-Instance Norm+B3,origine,1.0,False
+tile,rough,B3,modifié,1.0,False
+tile,rough,B3,origine,1.0,False
+tile,rough,Vanilla,modifié,1.0,False
+tile,rough,Vanilla,origine,1.0,False
+wood,color,B2-Instance Norm+B3,modifié,1.0,False
+wood,color,B2-Instance Norm+B3,origine,1.0,False
+wood,color,B3,modifié,1.0,False
+wood,color,B3,origine,1.0,False
+wood,color,Vanilla,modifié,1.0,False
+wood,color,Vanilla,origine,1.0,False
+wood,combined,B2-Instance Norm+B3,modifié,1.0,False
+wood,combined,B2-Instance Norm+B3,origine,1.0,False
+wood,combined,B3,modifié,1.0,False
+wood,combined,B3,origine,1.0,False
+wood,combined,Vanilla,modifié,1.0,False
+wood,combined,Vanilla,origine,1.0,False
+wood,hole,B2-Instance Norm+B3,modifié,1.0,False
+wood,hole,B2-Instance Norm+B3,origine,1.0,False
+wood,hole,B3,modifié,1.0,False
+wood,hole,B3,origine,1.0,False
+wood,hole,Vanilla,modifié,1.0,False
+wood,hole,Vanilla,origine,1.0,False
+wood,liquid,B2-Instance Norm+B3,modifié,1.0,False
+wood,liquid,B2-Instance Norm+B3,origine,1.0,False
+wood,liquid,B3,modifié,1.0,False
+wood,liquid,B3,origine,1.0,False
+wood,liquid,Vanilla,modifié,1.0,False
+wood,liquid,Vanilla,origine,1.0,False
+wood,scratch,B2-Instance Norm+B3,modifié,0.8622222222222222,False
+wood,scratch,B2-Instance Norm+B3,origine,0.8666666666666667,False
+wood,scratch,B3,modifié,0.9733333333333334,False
+wood,scratch,B3,origine,0.9333333333333333,False
+wood,scratch,Vanilla,modifié,0.9911111111111112,False
+wood,scratch,Vanilla,origine,0.9333333333333333,False

@@ -17,7 +17,9 @@ SEVERITIES = [1, 2, 3]
 # "mock" = modèle de démonstration (aucune dépendance lourde)
 # "patchcore" = checkpoints anomalib de la baseline (membre 1)
 # "protocol" = banques du protocole commun (src/protocol) : mêmes scores que les expériences
-MODEL_BACKEND = os.getenv("MODEL_BACKEND", "mock").lower()
+# auto (par défaut) : les vrais modèles de l'étude si leurs artefacts sont là (results/protocol/artifacts ou
+# PROTOCOL_DIR) et que torch est installé ; sinon le modèle de démonstration. mock / patchcore / protocol pour forcer.
+MODEL_BACKEND = os.getenv("MODEL_BACKEND", "auto").lower()
 
 # Dossier des checkpoints produits par src/models/train_patchcore.py
 CHECKPOINT_ROOT = Path(

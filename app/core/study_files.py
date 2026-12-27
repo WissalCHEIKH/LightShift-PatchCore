@@ -25,6 +25,9 @@ FILES = {
     "recall_by_defect": ("protocol", "summary/recall_by_defect.csv"),
     "qr6_by_shift": ("results", "protocol_qr6/summary/summary_by_shift.csv"),
     "qr6_clean": ("results", "protocol_qr6/summary/summary_clean.csv"),
+    "comparaisons": ("results", "comparaisons/bootstrap_vs_vanilla.csv"),
+    "extra_by_category": ("results", "protocol_extra/summary/summary_by_category.csv"),
+    "comparaisons_auroc": ("results", "comparaisons/comparaisons_test.csv"),
     "ad2_bootstrap": ("results", "mvtec_ad2/bootstrap.csv"),
     "ad2_metrics": ("results", "mvtec_ad2/metrics.csv"),
 }

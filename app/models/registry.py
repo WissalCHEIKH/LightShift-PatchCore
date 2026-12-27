@@ -3,8 +3,28 @@
 from app import config
 
 
-def build_model(backend: str | None = None):
+def protocol_available() -> bool:
+    """Vrais modèles de l'étude disponibles : artefacts de la graine choisie et torch installé."""
+    art = config.PROTOCOL_DIR / "artifacts" / f"seed_{config.PROTOCOL_SEED}"
+    if not art.is_dir() or not any(art.glob("*.pt")):
+        return False
+    try:
+        import torch  # noqa: F401
+        import timm  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def resolve_backend(backend: str | None = None) -> str:
     backend = (backend or config.MODEL_BACKEND).lower()
+    if backend == "auto":
+        return "protocol" if protocol_available() else "mock"
+    return backend
+
+
+def build_model(backend: str | None = None):
+    backend = resolve_backend(backend)
     if backend == "mock":
         from app.models.mock import MockModel
         return MockModel()
@@ -15,4 +35,4 @@ def build_model(backend: str | None = None):
         from app.models.protocol_backend import ProtocolModel
         return ProtocolModel(config.PROTOCOL_DIR, config.PROTOCOL_SEED, config.CATEGORIES, config.REPO_ROOT,
                              config.PROTOCOL_SPLITS)
-    raise ValueError(f"MODEL_BACKEND inconnu : {backend} (attendu : mock, patchcore ou protocol)")
+    raise ValueError(f"MODEL_BACKEND inconnu : {backend} (attendu : auto, mock, patchcore ou protocol)")

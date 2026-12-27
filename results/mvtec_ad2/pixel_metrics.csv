@@ -1,0 +1,13 @@
+category,variant,lighting,au_pro
+sheet_metal,vanilla,regular,0.28332084384754275
+sheet_metal,vanilla,tous modifiés,0.2396614615287122
+sheet_metal,instance_norm,regular,0.26440597160967383
+sheet_metal,instance_norm,tous modifiés,0.2500492543483816
+sheet_metal,b1,regular,0.2911462075008586
+sheet_metal,b1,tous modifiés,0.23864824215842556
+fruit_jelly,vanilla,regular,0.6436896736574151
+fruit_jelly,vanilla,tous modifiés,0.6441578286855109
+fruit_jelly,instance_norm,regular,0.626889429112873
+fruit_jelly,instance_norm,tous modifiés,0.622918026707807
+fruit_jelly,b1,regular,0.6324243676904279
+fruit_jelly,b1,tous modifiés,0.6320238960142534

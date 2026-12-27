@@ -1,0 +1,22 @@
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Méthode & Rappel & FPR & F1 & AUROC \\
+\midrule
+\multicolumn{5}{l}{\textit{lumière d'origine}} \\
+Vanilla & 0{,}964 & 0{,}163 & 0{,}957 & 0{,}989 \\
+B3 & 0{,}964 & 0{,}163 & 0{,}957 & 0{,}989 \\
+B2-Instance Norm & 0{,}949 & 0{,}076 & 0{,}962 & 0{,}988 \\
+\textbf{B2-IN + B3} & 0{,}949 & 0{,}076 & 0{,}962 & 0{,}988 \\
+\multicolumn{5}{l}{\textit{flou}} \\
+Vanilla & 1{,}000 & 1{,}000 & 0{,}795 & 0{,}774 \\
+B3 & 0{,}564 & 0{,}143 & 0{,}624 & 0{,}774 \\
+B2-Instance Norm & 1{,}000 & 0{,}912 & 0{,}806 & 0{,}828 \\
+\textbf{B2-IN + B3} & 0{,}650 & 0{,}073 & 0{,}711 & 0{,}828 \\
+\multicolumn{5}{l}{\textit{perspective}} \\
+Vanilla & 0{,}997 & 0{,}769 & 0{,}819 & 0{,}893 \\
+B3 & 0{,}738 & 0{,}132 & 0{,}791 & 0{,}893 \\
+B2-Instance Norm & 0{,}987 & 0{,}473 & 0{,}921 & 0{,}941 \\
+\textbf{B2-IN + B3} & 0{,}832 & 0{,}101 & 0{,}864 & 0{,}941 \\
+\bottomrule
+\end{tabular}

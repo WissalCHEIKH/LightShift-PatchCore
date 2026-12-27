@@ -436,6 +436,30 @@ def qr3_table(overall: pd.DataFrame, costs: pd.DataFrame, alpha: float) -> pd.Da
     return pd.DataFrame(rows)
 
 
+def extra_categories(extra_dir: Path, method: str) -> dict | None:
+    """Extension à d'autres catégories (results/protocol_extra, méthode figée) : tableaux et verdict H10."""
+    f = extra_dir / "summary" / "summary_overall.csv"
+    if not f.exists():
+        return None
+    ss = extra_dir / "summary" / "study_summary.json"
+    if ss.exists():                       # la méthode figée lors de l'analyse de l'extension
+        method = json.loads(ss.read_text(encoding="utf-8")).get("selected_method", method)
+    ov = pd.read_csv(f)
+    ov = ov[ov.role == "test"].set_index("method")
+    cat = pd.read_csv(extra_dir / "summary" / "summary_by_category.csv")
+    cat = cat[cat.role == "test"]
+    keep = [m for m in ["Vanilla", "B3", "B2-Instance Norm", method] if m in ov.index]
+    boot = extra_dir / "summary" / "bootstrap_test_selected_vs_b3.csv"
+    b = pd.read_csv(boot) if boot.exists() else pd.DataFrame()
+    b = b[b.method == method] if not b.empty else b
+    ok = (method in ov.index and "B3" in ov.index and "Vanilla" in ov.index
+          and ov.loc[method, "f1_mean"] >= ov.loc["B3", "f1_mean"] and ov.loc[method, "f1_mean"] > ov.loc["Vanilla", "f1_mean"]
+          and ov.loc[method, "fpr_mean"] < ov.loc["B3", "fpr_mean"])
+    return {"overall": ov.loc[keep].reset_index(), "by_category": cat[cat.method.isin(keep)],
+            "boot_vs_b3": b, "categories": sorted(cat.category.unique()),
+            "verdict": "non réfutée" if ok else "réfutée", "method": method}
+
+
 def _json_safe(x):
     """JSON strict : NaN / infini -> null, types numpy -> types Python."""
     if isinstance(x, dict):
@@ -467,7 +491,7 @@ def _md_table(df: pd.DataFrame) -> str:
     return "\n".join(out)
 
 
-def analyze(results_dir: Path, cfg: dict) -> dict:
+def analyze(results_dir: Path, cfg: dict, fixed_method: str | None = None) -> dict:
     out = results_dir / "summary"
     out.mkdir(parents=True, exist_ok=True)
     scores = pd.read_csv(results_dir / "scores.csv.gz")
@@ -492,6 +516,10 @@ def analyze(results_dir: Path, cfg: dict) -> dict:
         df.to_csv(out / f"summary_{name}.csv", index=False)
 
     selected, sel_table = select_on_validation(blocks, alpha, cfg["decision"].get("selection_fpr_margin", 0.05))
+    if fixed_method:                       # méthode figée à l'avance (ex. extension à d'autres catégories)
+        if fixed_method not in set(blocks.method):
+            raise SystemExit(f"Méthode figée inconnue dans ces résultats : {fixed_method}")
+        selected = fixed_method
     sel_table.to_csv(out / "selection_validation.csv", index=False)
 
     core = [sp["method"] for sp in method_specs(variants)]
@@ -578,6 +606,7 @@ def analyze(results_dir: Path, cfg: dict) -> dict:
     qr6 = qr6_shifts(results_dir.parent / "protocol_qr6", alpha)
     h9 = h9_verdict(defects, selected)
     h8 = h8_verdict(results_dir.parent / "protocol_qr6")
+    extra = extra_categories(results_dir.parent / "protocol_extra", selected) if results_dir.name != "protocol_extra" else None
     h9[0].to_csv(out / "qr6_h9_logical.csv", index=False)
     if h8:
         h8[0].to_csv(out / "qr6_h8_blur_perspective.csv", index=False)
@@ -600,6 +629,7 @@ def analyze(results_dir: Path, cfg: dict) -> dict:
         "negative_results": negative.round(4).to_dict(orient="records"),
         "paired_tests": ptests.round(6).to_dict(orient="records"),
         "qr6_hypotheses": {"H9": h9[1], "H8": h8[1] if h8 else "pas encore calculé"},
+        "extra_categories": ({"categories": extra["categories"], "H10": extra["verdict"]} if extra else None),
         "categories_evaluated": sorted(scores.category.unique()),
         "run": {k: info.get(k) for k in ("git_commit", "device", "gpu", "torch", "duration_minutes")},
     }
@@ -608,9 +638,30 @@ def analyze(results_dir: Path, cfg: dict) -> dict:
     write_report(out, summary, overall, by_shift, sel_table, boot_test, boot_b3, (shading, shading_sev), qr4, pixel_summary, cost_summary,
                  clean, example, blocks, extras={"qr1": qr1, "qr2": qr2, "exch": exch, "negative": negative, "by_cat": by_cat,
                                                  "ptests": ptests, "defects": defects, "qr6": qr6,
-                                                 "h8": h8, "h9": h9})
+                                                 "h8": h8, "h9": h9, "extra": extra})
     make_figures(out, by_shift, qr4, boot_test, selected, summary["n_shifted_conditions"])
     return summary
+
+
+def _extra_section(extra: dict, sel_m: str) -> list[str]:
+    ov, cat, b = extra["overall"], extra["by_category"], extra["boot_vs_b3"]
+    fm = lambda d: d.assign(**{c: d[c].map(_fmt) for c in ["recall_mean", "fpr_mean", "f1_mean", "auroc_mean"]})
+    lines = [f"Catégories jamais utilisées dans l'étude : {', '.join(extra['categories'])} ; graine 42 ; méthode {sel_m} "
+             "imposée (aucun nouveau réglage) ; test, éclairages modifiés.", "",
+             _md_table(fm(ov)[["method", "recall_mean", "fpr_mean", "f1_mean", "auroc_mean"]]
+                       .rename(columns={"method": "Méthode", "recall_mean": "Rappel", "fpr_mean": "FPR", "f1_mean": "F1",
+                                        "auroc_mean": "AUROC"})), ""]
+    if not b.empty:
+        r = b.iloc[0]
+        lines += [f"{sel_m} face à B3 (bootstrap apparié à 95 %) : ΔF1 = {r.delta_f1_vs_B3:+.3f} "
+                  f"[{r.delta_f1_ci_low:+.3f} ; {r.delta_f1_ci_high:+.3f}], ΔFPR = {r.delta_fpr_vs_B3:+.3f} "
+                  f"[{r.delta_fpr_ci_low:+.3f} ; {r.delta_fpr_ci_high:+.3f}].", ""]
+    lines += ["Par catégorie :", "",
+              _md_table(fm(cat)[["category", "method", "recall_mean", "fpr_mean", "f1_mean", "auroc_mean"]]
+                        .rename(columns={"category": "Catégorie", "method": "Méthode", "recall_mean": "Rappel",
+                                         "fpr_mean": "FPR", "f1_mean": "F1", "auroc_mean": "AUROC"})), "",
+              f"**H10 : {extra['verdict']}** (critère : F1 ≥ B3, F1 > Vanilla et FPR < B3, catégories réunies)."]
+    return lines
 
 
 def write_report(out, s, overall, by_shift, sel, boot, boot_b3, shading_pair, qr4, pixel, costs, clean, example, blocks,
@@ -619,7 +670,7 @@ def write_report(out, s, overall, by_shift, sel, boot, boot_b3, shading_pair, qr
     extras = extras or {}
     qr1, qr2, exch, negative = (extras.get(k, pd.DataFrame()) for k in ("qr1", "qr2", "exch", "negative"))
     ptests, defects = extras.get("ptests", pd.DataFrame()), extras.get("defects", pd.DataFrame())
-    qr6, h8, h9 = extras.get("qr6"), extras.get("h8"), extras.get("h9")
+    qr6, h8, h9, extra = extras.get("qr6"), extras.get("h8"), extras.get("h9"), extras.get("extra")
     qr3 = qr3_table(overall, costs, s["alpha"])
     van_fit = costs.set_index("variant").fit_seconds.get("vanilla", np.nan) if not costs.empty else np.nan
     sel_m = s["selected_method"]
@@ -803,6 +854,9 @@ def write_report(out, s, overall, by_shift, sel, boot, boot_b3, shading_pair, qr
             f"{'flou' if r.shift == 'blur' else 'perspective'} : AUROC {_fmt(r.auroc_vanilla)} → {_fmt(r.auroc_instance_norm)} "
             f"({r.auroc_gain:+.3f}), FPR Vanilla {_fmt(r.fpr_vanilla)} → B3 {_fmt(r.fpr_b3)}" for r in h8[0].itertuples()) + ".")
         if h8 is not None and not h8[0].empty else "", "",
+        "## 17. Et sur d'autres catégories ? (méthode figée, hypothèse H10)", "",
+        *(_extra_section(extra, extra["method"]) if extra else [
+            "Pas encore calculé : `notebooks/categories_kaggle.ipynb` (bottle, tile, wood, graine 42, méthode figée)."]), "",
         "## Limites", "",
         f"- Catégories évaluées : {', '.join(s['categories'])}.",
         "- Changements d'éclairage synthétiques ; validation sous éclairage réel à part (MVTec AD 2, `docs/MVTEC_AD2.md`).",
@@ -903,11 +957,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config")
     ap.add_argument("--results", help="dossier des sorties de run_protocol (sinon celui de la config)")
+    ap.add_argument("--fixed-method", help="imposer la méthode retenue au lieu de la choisir sur la validation "
+                                           "(ex. « B2-Instance Norm+B3 » pour l'extension à d'autres catégories)")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     results = Path(args.results) if args.results else Path(cfg["output"]["dir"])
     results = results if results.is_absolute() else REPO_ROOT / results
-    s = analyze(results, cfg)
+    s = analyze(results, cfg, args.fixed_method)
     print(f"✓ Méthode retenue sur la validation : {s['selected_method']}")
     print(f"✓ Rapport : {results / 'summary' / 'REPORT.md'}")
 

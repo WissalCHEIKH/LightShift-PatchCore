@@ -58,3 +58,13 @@ ceux de l'étude), mais le rappel par type de défaut n'avait encore été calcu
 |---|---|---|---|---|
 | H8 | QR6 : flou et perspective | Sous le flou et la perspective (intensité 3, graine 42), B2-Instance Norm n'améliore pas l'AUROC de Vanilla (gain ≤ +0,005), alors qu'il l'améliore sous les éclairages ; B3 réduit encore le FPR de Vanilla | Gain d'AUROC de B2-Instance Norm > +0,005 sous les deux décalages | `REPORT.md`, section QR6 (2/2) |
 | H9 | QR6 : anomalies logiques | Sous éclairage modifié, la méthode retenue détecte moins bien les anomalies logiques (écrou retourné `metal_nut/flip`, transistor déplacé ou absent `transistor/misplaced`) que les défauts d'aspect de la même catégorie : rappel plus bas d'au moins 0,05 | Rappel sur l'anomalie logique ≥ rappel moyen des autres défauts de la catégorie − 0,05, pour les deux catégories | `REPORT.md`, section QR6 (1/2) |
+
+## Hypothèse ajoutée pour l'extension à d'autres catégories (écrite le 27 décembre 2026 vers 19 h 30, avant le calcul)
+
+Trois catégories MVTec AD jamais utilisées dans l'étude : `bottle` (objet), `tile` et `wood` (textures colorées).
+Méthode **figée** : celle retenue sur la validation de l'étude principale (B2-Instance Norm + B3), aucun réglage
+nouveau ; graine 42 ; mêmes 15 éclairages modifiés ; mêmes règles de découpage.
+
+| # | Question | Hypothèse (prédiction) | Elle est réfutée si… | Où le lire |
+|---|---|---|---|---|
+| H10 | Généralisation à d'autres catégories | Sur bottle, tile et wood réunis, la méthode retenue garde un FPR plus bas que B3 seul et un F1 au moins égal ; elle fait mieux que Vanilla en F1 | F1 de B2-Instance Norm + B3 < F1 de B3 sur les trois catégories réunies, ou ≤ F1 de Vanilla | `REPORT.md`, section 17 |

@@ -1,0 +1,43 @@
+{
+  "model": "STFPM",
+  "backbone": "resnet18.tv_in1k",
+  "seed": 42,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "epochs": 100,
+  "categories": {
+    "metal_nut": {
+      "bank_images": 132,
+      "epochs": 100,
+      "fit_seconds": 124.9,
+      "final_loss": 0.13560936758012482,
+      "latency_p50_ms": 7.588535000195407,
+      "latency_p95_ms": 7.810123149852188
+    },
+    "screw": {
+      "bank_images": 192,
+      "epochs": 100,
+      "fit_seconds": 178.9,
+      "final_loss": 0.10317779208223025,
+      "latency_p50_ms": 7.50763799987908,
+      "latency_p95_ms": 7.675518050018582
+    },
+    "transistor": {
+      "bank_images": 128,
+      "epochs": 100,
+      "fit_seconds": 119.5,
+      "final_loss": 0.14065559953451157,
+      "latency_p50_ms": 7.5620730001446645,
+      "latency_p95_ms": 7.707899650040417
+    },
+    "carpet": {
+      "bank_images": 168,
+      "epochs": 100,
+      "fit_seconds": 156.5,
+      "final_loss": 0.11171992016690117,
+      "latency_p50_ms": 7.506942000190975,
+      "latency_p95_ms": 7.5539098501167246
+    }
+  },
+  "duration_minutes": 12.0
+}

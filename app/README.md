@@ -35,6 +35,15 @@ Ouvrir ensuite :
 
 ## L'interface
 
+L'interface est découpée en six onglets : **Inspection** (cabine, lumière de l'atelier, verdict, les trois méthodes côte à côte),
+**Recalibration** (brique B3), **Dérive des scores**, **Historique**, **Surveillance** (état du modèle, compteurs, temps de réponse,
+limites actives, mis à jour toutes les 5 secondes) et **Résultats de l'étude**.
+
+**Vrais modèles automatiquement.** Par défaut (`MODEL_BACKEND=auto`), l'application charge les vrais modèles de l'étude dès que leurs
+artefacts sont là (`results/protocol/artifacts/seed_42/*.pt`, ou le dossier indiqué par `PROTOCOL_DIR`) et que torch et timm sont
+installés ; sinon elle passe en mode démonstration et l'indique en haut de la page. Pour les vraies photos, indiquer le dossier MVTec AD
+avec `MVTEC_ROOT`.
+
 | Zone | À quoi elle sert |
 |---|---|
 | Cabine | Déposer une photo, ou essayer une pièce saine ou abîmée générée. Le curseur « Zones suspectes » règle l'affichage du rouge |

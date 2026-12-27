@@ -1,0 +1,13 @@
+variant,shift,au_pro
+instance_norm,brightness,0.9136935034100628
+instance_norm,color_temperature,0.9128836932624615
+instance_norm,contrast,0.9114328383701166
+instance_norm,gamma,0.9126526831295324
+instance_norm,none,0.9182660727908397
+instance_norm,shading,0.9117650570867922
+vanilla,brightness,0.8505051913536467
+vanilla,color_temperature,0.8729033310577963
+vanilla,contrast,0.8768832969718915
+vanilla,gamma,0.8864388462537529
+vanilla,none,0.8951482826658707
+vanilla,shading,0.8187351166888431

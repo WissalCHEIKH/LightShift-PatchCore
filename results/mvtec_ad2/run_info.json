@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "alpha": 0.1,
+  "categories": [
+    {
+      "category": "sheet_metal",
+      "bank_images": 137,
+      "calibration_images": 19,
+      "test_images": 114,
+      "build_seconds_all_variants": 252.1,
+      "bank_patches": {
+        "vanilla": 14028,
+        "instance_norm": 14028,
+        "b1": 14028
+      }
+    },
+    {
+      "category": "fruit_jelly",
+      "bank_images": 263,
+      "calibration_images": 37,
+      "test_images": 80,
+      "build_seconds_all_variants": 869.4,
+      "bank_patches": {
+        "vanilla": 26931,
+        "instance_norm": 26931,
+        "b1": 26931
+      }
+    }
+  ],
+  "device": "cuda"
+}

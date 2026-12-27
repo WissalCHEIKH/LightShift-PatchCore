@@ -1,0 +1,53 @@
+method,category,defect_type,defects,missed,recall
+B2-Instance Norm,bottle,broken_large,42,0,1.0
+B2-Instance Norm,bottle,broken_small,45,0,1.0
+B2-Instance Norm,bottle,contamination,45,0,1.0
+B2-Instance Norm,tile,crack,36,0,1.0
+B2-Instance Norm,tile,glue_strip,39,0,1.0
+B2-Instance Norm,tile,gray_stroke,33,0,1.0
+B2-Instance Norm,tile,oil,39,0,1.0
+B2-Instance Norm,tile,rough,33,0,1.0
+B2-Instance Norm,wood,color,18,0,1.0
+B2-Instance Norm,wood,combined,24,0,1.0
+B2-Instance Norm,wood,hole,21,0,1.0
+B2-Instance Norm,wood,liquid,21,0,1.0
+B2-Instance Norm,wood,scratch,45,6,0.8666666666666667
+B2-Instance Norm+B3,bottle,broken_large,42,0,1.0
+B2-Instance Norm+B3,bottle,broken_small,45,0,1.0
+B2-Instance Norm+B3,bottle,contamination,45,0,1.0
+B2-Instance Norm+B3,tile,crack,36,0,1.0
+B2-Instance Norm+B3,tile,glue_strip,39,0,1.0
+B2-Instance Norm+B3,tile,gray_stroke,33,0,1.0
+B2-Instance Norm+B3,tile,oil,39,0,1.0
+B2-Instance Norm+B3,tile,rough,33,0,1.0
+B2-Instance Norm+B3,wood,color,18,0,1.0
+B2-Instance Norm+B3,wood,combined,24,0,1.0
+B2-Instance Norm+B3,wood,hole,21,0,1.0
+B2-Instance Norm+B3,wood,liquid,21,0,1.0
+B2-Instance Norm+B3,wood,scratch,45,6,0.8666666666666667
+B3,bottle,broken_large,42,7,0.8333333333333334
+B3,bottle,broken_small,45,16,0.6444444444444444
+B3,bottle,contamination,45,18,0.6
+B3,tile,crack,36,0,1.0
+B3,tile,glue_strip,39,0,1.0
+B3,tile,gray_stroke,33,0,1.0
+B3,tile,oil,39,0,1.0
+B3,tile,rough,33,0,1.0
+B3,wood,color,18,0,1.0
+B3,wood,combined,24,0,1.0
+B3,wood,hole,21,0,1.0
+B3,wood,liquid,21,0,1.0
+B3,wood,scratch,45,1,0.9777777777777777
+Vanilla,bottle,broken_large,42,0,1.0
+Vanilla,bottle,broken_small,45,0,1.0
+Vanilla,bottle,contamination,45,0,1.0
+Vanilla,tile,crack,36,0,1.0
+Vanilla,tile,glue_strip,39,0,1.0
+Vanilla,tile,gray_stroke,33,0,1.0
+Vanilla,tile,oil,39,0,1.0
+Vanilla,tile,rough,33,0,1.0
+Vanilla,wood,color,18,0,1.0
+Vanilla,wood,combined,24,0,1.0
+Vanilla,wood,hole,21,0,1.0
+Vanilla,wood,liquid,21,0,1.0
+Vanilla,wood,scratch,45,0,1.0

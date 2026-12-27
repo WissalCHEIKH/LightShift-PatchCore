@@ -358,3 +358,16 @@ def test_history_groups_methods_counts_errors_and_records_the_calibration(client
     assert client.delete("/history").json()["removed"] == 5
     assert client.get("/history").json()["total_predictions"] == 0
     assert post_predict(client, good, truth="peut-etre").status_code == 422
+
+
+def test_auto_backend_uses_real_models_only_when_their_artifacts_exist(tmp_path, monkeypatch):
+    from app import config
+    from app.models import registry
+    monkeypatch.setattr(config, "PROTOCOL_DIR", tmp_path / "protocol")
+    assert registry.resolve_backend("auto") == "mock"            # pas d'artefacts -> démonstration
+    art = tmp_path / "protocol" / "artifacts" / f"seed_{config.PROTOCOL_SEED}"
+    art.mkdir(parents=True)
+    (art / "screw.pt").write_bytes(b"")
+    pytest.importorskip("torch"); pytest.importorskip("timm")
+    assert registry.resolve_backend("auto") == "protocol"
+    assert registry.resolve_backend("mock") == "mock"

@@ -28,7 +28,7 @@ limite de B3 quand la lumière continue de dériver) sont dans `REPORT.md`.
 | Recalibrer sur des images normales distinctes | B3 = calibration conforme sur la partition `calibration`, éclairée comme la condition cible. Jamais d'image de test dans le calcul | `src/protocol/conformal.py`, `docs/PROTOCOLE.md` §4 |
 | Fournir la version B3 et ses résultats (le README ne décrit que la baseline) | B3 est évalué sur toutes les conditions, avec rappel, FPR, F1 et intervalles ; il est aussi une méthode de l'interface (même modèle, limite recalculée) | `REPORT.md` §2–3, `/study`, bouton « B3 » |
 | F1 historique non indépendant | Il est conservé uniquement comme référence historique, signalé comme tel. Les F1 du protocole sont calculés sur un test jamais utilisé pour fixer une limite ni choisir une méthode | `docs/BASELINE.md`, `REPORT.md` |
-| Seulement 3 catégories d'objets | Ajout d'une **texture**, carpet (4 catégories). Résultats par catégorie dans `summary_by_category.csv` ; autres catégories possibles en une ligne de `configs/protocol.yaml` | `configs/protocol.yaml`, `REPORT.md` |
+| Seulement 3 catégories d'objets | Ajout d'une **texture**, carpet (4 catégories). Résultats par catégorie dans `summary_by_category.csv` ; extension à bottle, tile et wood avec la méthode figée : gain confirmé (H10) | `configs/protocol.yaml`, `REPORT.md` §17 |
 | Répétitions, intervalles et résultats B3 à expliciter | 3 graines (42, 123, 456), moyenne ± écart-type, bootstrap apparié à 95 % (2000 tirages) sur les mêmes images pour toutes les méthodes | `REPORT.md` §2–4 |
 
 ## Prochaines étapes demandées
@@ -76,18 +76,21 @@ gradients spatiaux, présentée comme exploratoire.
 | Mémoire totale, pas seulement la banque (EQ02) | Pic mémoire GPU par catégorie et pic de RAM du processus ; temps de calibration B3 |
 | Démonstration accessible sans hébergement (EQ10) | Vidéo explicative de 3 min dans `docs/video/`, guide `docs/REPRODUIRE.md` (Colab, Kaggle, local) |
 | Reproduction de PatchCore face aux valeurs publiées (GO/NO-GO 1 du sujet) | `results/protocol/summary/REPRODUCTION_PATCHCORE.md` : 3 catégories sur 4 à ± 1 point, screw à −3,9 points (banque réduite) |
-| Validation externe sous vrais éclairages (sujet, semaine 11) | `docs/MVTEC_AD2.md` (protocole figé avant le calcul), `notebooks/mvtec_ad2_kaggle.ipynb`, résultats dans `results/mvtec_ad2/` |
+| Validation externe sous vrais éclairages (sujet, semaine 11) | `docs/MVTEC_AD2.md` (protocole figé avant le calcul), `notebooks/mvtec_ad2_kaggle.ipynb`, résultats dans `results/mvtec_ad2/` : A1 à A3 réfutées, A4 en partie ; Vanilla reste le meilleur sous vrais éclairages |
 | Suivi MLflow (livrables du sujet) | `python -m src.protocol.mlflow_log` : un run par méthode et par graine, avec réglages, métriques et commit du calcul |
 | Journal d'expériences et documentation des données (livrables du sujet) | `docs/JOURNAL.md`, `docs/DONNEES.md` |
 | Tests appariés et latence CPU/GPU (sujet §4.4) | Wilcoxon apparié + Holm sur 8 comparaisons (`REPORT.md` §3 bis) ; latence GPU T4 et processeur (`python -m src.protocol.latency_cpu`) |
-| QR6 : où les méthodes échouent (sujet) | Anomalies logiques : rappel par type de défaut, H9 réfutée (§15) ; flou et perspective : `notebooks/qr6_kaggle.ipynb`, H8 (§16) |
+| QR6 : où les méthodes échouent (sujet) | Anomalies logiques : rappel par type de défaut, H9 réfutée (§15) ; flou et perspective : classement fortement dégradé, Instance Norm aide sans rattraper, H8 réfutée (§16) |
 | Application vérifiée avec les vrais modèles (EQ10) | `python -m src.protocol.verify_app` : scores de l'API comparés à `scores.csv.gz` |
 
 ## Limites qui restent
 
 - Quatre catégories seulement (trois objets, une texture).
-- Éclairages synthétiques dans l'étude principale ; éclairage réel étudié à part (MVTec AD 2, `docs/MVTEC_AD2.md`).
-- Comparaisons DUA (adaptation récente) et STFPM (autre nature de modèle) sur une seule graine ; pas d'adaptateur B4 (optionnel).
+- Éclairages synthétiques dans l'étude principale. Sous éclairage réel (MVTec AD 2, 2 catégories, 1 graine), nos
+  briques n'aident pas et B2-Instance Norm dégrade le F1 (−0,113) : résultat défavorable rapporté tel quel
+  (`docs/MVTEC_AD2.md`).
+- Comparaisons DUA (adaptation récente) et STFPM (autre nature de modèle) sur une seule graine : la méthode retenue les dépasse
+  toutes les deux ; pas d'adaptateur B4 (optionnel).
 - Les augmentations de B1 ressemblent aux éclairages testés : seule l'ablation sans la famille testée mesure une vraie invariance.
 - Les graines font varier à la fois le découpage et le coreset.
 - Les intervalles bootstrap gardent les limites fixes : la variabilité due à la calibration est

@@ -1,0 +1,7 @@
+variant,shift,au_pro
+instance_norm,blur,0.8316273252256831
+instance_norm,none,0.9425108921282119
+instance_norm,perspective,0.9221254879864224
+vanilla,blur,0.8255844949277109
+vanilla,none,0.943797204417456
+vanilla,perspective,0.9009371054458023

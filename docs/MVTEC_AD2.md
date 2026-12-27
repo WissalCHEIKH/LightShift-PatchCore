@@ -43,6 +43,37 @@ pour régler quoi que ce soit.
 - Les pièces saines d'un même numéro sous des éclairages différents peuvent être le même objet photographié
   plusieurs fois : la décision 2 calibre sur d'autres photos, mais pas forcément sur d'autres objets.
 
+## Résultats et verdicts (calcul du 27 décembre 2026, ajoutés après coup ; les hypothèses ci-dessus n'ont pas été modifiées)
+
+Détail complet : [`results/mvtec_ad2/RESULTATS_MVTEC_AD2.md`](../results/mvtec_ad2/RESULTATS_MVTEC_AD2.md). Tous les
+éclairages modifiés réunis, sheet_metal et fruit_jelly, graine 42, intervalles bootstrap à 95 % :
+
+| Méthode | Limite | Rappel | FPR | F1 | ΔF1 face à Vanilla |
+|---|---|---|---|---|---|
+| Vanilla | d'origine | 0,525 [0,442 ; 0,608] | 0,057 [0,000 ; 0,114] | 0,681 | – |
+| B2-Instance Norm | d'origine | 0,400 [0,308 ; 0,492] | 0,029 [0,000 ; 0,086] | 0,568 | −0,113 [−0,190 ; −0,039] |
+| B1 | d'origine | 0,467 [0,383 ; 0,558] | 0,000 [0,000 ; 0,000] | 0,636 | −0,045 [−0,087 ; −0,005] |
+| Vanilla | B3, autres éclairages | 0,608 [0,533 ; 0,683] | 0,057 [0,000 ; 0,143] | 0,749 | – |
+
+| Id | Verdict | Ce que disent les chiffres |
+|---|---|---|
+| A1 | **Réfutée** | FPR de Vanilla 0,057 [0,000 ; 0,114] : la limite d'origine ne déclenche pas trop de fausses alertes. Le problème est ailleurs : la moitié des défauts sont manqués (rappel 0,525), même sous l'éclairage régulier pour sheet_metal (0,267) |
+| A2 | **Réfutée** | ΔFPR = −0,029 [−0,114 ; +0,057] : pas de baisse établie. Pire : Instance Norm fait perdre des défauts (rappel −0,125) et du classement (AUROC de fruit_jelly 0,917 → 0,793) |
+| A3 | **Réfutée, dans le sens défavorable** | B1 n'apporte pas de gain, et sa perte est établie : ΔF1 = −0,045 [−0,087 ; −0,005] |
+| A4 | **Réfutée en partie** | B3 sur les autres éclairages ne baisse pas le FPR regroupé (0,057 dans les deux cas) mais remonte le rappel (0,525 → 0,608). Il ne tient pas α sous chaque éclairage : 0,20 (fruit_jelly, surexposé) et 0,25 (sheet_metal, shift_3) |
+
+**Lecture.** Sur ces deux catégories et ces vrais éclairages, aucune de nos briques n'aide : Vanilla reste le
+meilleur. Deux explications plausibles, non testées ici : (1) un vrai éclairage n'est pas une transformation
+globale de la couleur (surexposition qui sature, lumière rasante qui change les reflets et les ombres), alors
+qu'Instance Norm et B1 supposent un décalage global ; en effaçant les statistiques de chaque image, Instance Norm
+efface aussi une partie du signal des défauts ; (2) ces défauts sont plus fins que ceux de MVTec AD et c'est le
+rappel, pas le FPR, qui limite. Le résultat borne donc la portée de l'étude principale : nos gains valent pour
+des changements de lumière globaux, pas pour tout changement réel.
+
+**Prudence.** Une seule graine, deux catégories, 4 ou 5 pièces saines par éclairage (35 en tout) : les intervalles
+du FPR sont larges. Images non carrées ramenées à 256 × 256 (même déformation pour toutes les méthodes).
+`test_private` n'est pas évalué (serveur de MVTec).
+
 ## Reproduire
 
 Sur Kaggle (GPU T4, Internet activé) : `notebooks/mvtec_ad2_kaggle.ipynb` télécharge les deux catégories
