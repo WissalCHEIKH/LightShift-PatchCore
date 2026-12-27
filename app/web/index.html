@@ -43,7 +43,8 @@
     display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
     padding: 18px clamp(16px, 4vw, 40px); background: var(--panel); border-bottom: 1px solid var(--line);
   }
-  .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .page-title { margin: 0 auto 0 0; font-size: 1.35rem; }
   .brand-logo { width: 34px; height: 34px; flex: none; }
   .brand h1 {
     margin: 0; font-size: 1.55rem; line-height: 1; font-weight: 850; letter-spacing: -0.01em;
@@ -64,9 +65,33 @@
   .segmented button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
   /* ---------------------------------------------------------------- vues (banc / étude) */
-  .views { display: flex; gap: 4px; padding: 0 clamp(16px, 4vw, 40px); background: var(--panel); border-bottom: 1px solid var(--line); }
-  .views a { padding: 12px 14px; color: var(--ink-soft); text-decoration: none; font-weight: 650; font-size: .95rem; border-bottom: 3px solid transparent; }
-  .views a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 28px;
+    padding: 24px 14px; background: #16212A; color: #E7ECEF;
+  }
+  .sidebar .brand { margin: 0; padding: 0 10px; align-items: flex-start; flex-direction: column; gap: 10px; }
+  .sidebar .brand h1 { color: #fff; }
+  .sidebar .brand p { color: #9FB0BB; font-size: .86rem; line-height: 1.4; }
+  .sidebar .brand-logo { width: 42px; height: 42px; }
+  .views { display: flex; flex-direction: column; gap: 4px; }
+  .views a {
+    display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px;
+    color: #B7C4CC; text-decoration: none; font-weight: 600; font-size: .95rem; border-left: 3px solid transparent;
+  }
+  .views a svg { width: 19px; height: 19px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .views a:hover { background: #1F2D37; color: #fff; }
+  .views a[aria-current="page"] { background: #24343F; color: #fff; border-left-color: var(--lamp); }
+  .sidebar-foot { margin-top: auto; padding: 0 10px; font-size: .8rem; color: #7F919C; }
+  .sidebar-foot a { color: #B7C4CC; }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; gap: 14px; padding: 14px; }
+    .sidebar .brand { flex-direction: row; align-items: center; }
+    .views { flex-direction: row; overflow-x: auto; }
+    .views a { white-space: nowrap; border-left: 0; }
+    .sidebar-foot { display: none; }
+  }
   .views a:focus-visible { outline: 3px solid var(--lamp); outline-offset: -3px; }
   .etude section { margin-top: 36px; }
   .etude section:first-child { margin-top: 0; }
@@ -379,24 +404,31 @@
 </head>
 <body>
 
-<header class="topbar">
+<div class="shell">
+<aside class="sidebar">
   <div class="brand">
     <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjb25lIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjJCMzNEIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGMkIzM0QiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTIiIGZpbGw9IiMxRDJBMzMiLz48cGF0aCBkPSJNODYgNTggTDE1NCA1OCBMMTk2IDIxMCBMNDQgMjEwIFoiIGZpbGw9InVybCgjY29uZSkiLz48cmVjdCB4PSI3OCIgeT0iNDQiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiNGMkIzM0QiLz48cmVjdCB4PSI1OCIgeT0iOTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNGRkYxRDEiLz48cmVjdCB4PSIxMDIiIHk9IjkyIiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRjdFQkQzIi8+PHJlY3QgeD0iMTQ2IiB5PSI5MiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjU4IiB5PSIxMzYiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNGNUU5RDIiLz48cmVjdCB4PSIxMDIiIHk9IjEzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjE0NiIgeT0iMTM2IiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRENFMUU0Ii8+PHJlY3QgeD0iMTQzIiB5PSIxMzMiIHdpZHRoPSI0MiIgaGVpZ2h0PSI0MiIgcng9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M4MzcyRCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iNTgiIHk9IjE4MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI0U5RTZERCIvPjxyZWN0IHg9IjEwMiIgeT0iMTgwIiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRENFMUU0Ii8+PHJlY3QgeD0iMTQ2IiB5PSIxODAiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNDRUQ2REIiLz48L3N2Zz4=" alt="" width="34" height="34">
     <h1>LightShift</h1>
     <p>Contrôle qualité qui ne se laisse pas tromper par la lumière</p>
   </div>
+  <nav class="views" aria-label="Vues">
+  <a href="#inspection" data-view="inspection" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Inspection</a>
+  <a href="#recalibration" data-view="recalibration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Recalibration</a>
+  <a href="#derive" data-view="derive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Dérive des scores</a>
+  <a href="#historique" data-view="historique"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Historique</a>
+  <a href="#surveillance" data-view="surveillance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg>Surveillance</a>
+  <a href="#etude" data-view="etude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Résultats de l'étude</a>
+</nav>
+  <p class="sidebar-foot">PatchCore · MVTec AD<br><a href="/docs">Documentation de l'API</a></p>
+</aside>
+<div class="content">
+<header class="topbar">
+  <h2 class="page-title" id="pageTitle">Inspection</h2>
   <div class="segmented" role="group" aria-label="Type de pièce" id="categories"></div>
   <div class="status" id="status" data-state="loading" role="status"><span class="dot"></span><span>Connexion…</span></div>
 </header>
 
-<nav class="views" aria-label="Vues">
-  <a href="#inspection" data-view="inspection" aria-current="page">Inspection</a>
-  <a href="#recalibration" data-view="recalibration">Recalibration</a>
-  <a href="#derive" data-view="derive">Dérive des scores</a>
-  <a href="#historique" data-view="historique">Historique</a>
-  <a href="#surveillance" data-view="surveillance">Surveillance</a>
-  <a href="#etude" data-view="etude">Résultats de l'étude</a>
-</nav>
+
 
 <ol class="steps" id="steps" aria-label="Déroulement">
   <li id="step1"><span>1</span>Posez une pièce dans la cabine</li>
@@ -757,6 +789,8 @@
   Basé sur PatchCore (détection d'anomalies par comparaison avec des pièces saines) et le jeu de données MVTec AD.
   <a href="/docs">Documentation de l'API</a>
 </footer>
+</div>
+</div>
 
 <script>
 (() => {
@@ -1628,6 +1662,7 @@
     $("categories").hidden = !["inspection", "recalibration", "derive", "surveillance"].includes(v);
     document.querySelectorAll("#view-banc [data-tab]").forEach((sec) => (sec.hidden = sec.dataset.tab !== v));
     document.querySelectorAll(".views a").forEach((a) => (a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+    const cur = document.querySelector(`.views a[data-view="${v}"]`); if (cur) $("pageTitle").textContent = cur.textContent.trim();
     clearInterval(monTimer);
     if (v === "etude") loadEtude();
     if (v === "historique") refreshLog();
