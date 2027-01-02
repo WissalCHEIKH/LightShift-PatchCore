@@ -74,7 +74,7 @@ gradients spatiaux, présentée comme exploratoire.
 | Comparer à rappel comparable (EQ02) | Colonne « FPR à rappel 90 % » ; AP ajoutée |
 | QR1 et QR2 du sujet | Dérive des statistiques de canal par couche + corrélation de Spearman ; tableau AUROC contre F1 source / B3 / oracle |
 | Mémoire totale, pas seulement la banque (EQ02) | Pic mémoire GPU par catégorie et pic de RAM du processus ; temps de calibration B3 |
-| Démonstration accessible sans hébergement (EQ10) | Vidéo explicative de 3 min dans `docs/video/`, guide `docs/REPRODUIRE.md` (Colab, Kaggle, local) |
+| Démonstration accessible sans hébergement (EQ10) | Démo de 5 min 40 avec les vrais modèles et vidéo explicative de 3 min dans `docs/video/`, vérification 144/144 des scores de l'application, guide `docs/REPRODUIRE.md` (Colab, Kaggle, local) |
 | Reproduction de PatchCore face aux valeurs publiées (GO/NO-GO 1 du sujet) | `results/protocol/summary/REPRODUCTION_PATCHCORE.md` : 3 catégories sur 4 à ± 1 point, screw à −3,9 points (banque réduite) |
 | Validation externe sous vrais éclairages (sujet, semaine 11) | `docs/MVTEC_AD2.md` (protocole figé avant le calcul), `notebooks/mvtec_ad2_kaggle.ipynb`, résultats dans `results/mvtec_ad2/` : A1 à A3 réfutées, A4 en partie ; Vanilla reste le meilleur sous vrais éclairages |
 | Suivi MLflow (livrables du sujet) | `python -m src.protocol.mlflow_log` : un run par méthode et par graine, avec réglages, métriques et commit du calcul |

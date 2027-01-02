@@ -1,0 +1,492 @@
+% Article LightShift-PatchCore (EQ09), mise en page inspirée des «~Research Articles~» Hindawi — XeLaTeX.
+% Chiffres (\R...), tableaux (generated/) et figures (figures/) : produits par generer_rapport.py et generer_complements.py.
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage{fontspec}
+\setmainfont{Crimson Text}[BoldFont={Crimson Text Bold},BoldItalicFont={Crimson Text Bold Italic}]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\usepackage[french]{babel}
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=1.9cm,right=1.9cm,columnsep=0.75cm,headheight=13pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelsep=colon,justification=centerlast,skip=4pt]{caption}
+\DeclareCaptionLabelFormat{tabsc}{T{\scriptsize ABLEAU}~#2}
+\DeclareCaptionLabelFormat{figsc}{F{\scriptsize IGURE}~#2}
+\captionsetup[table]{labelformat=tabsc}
+\captionsetup[figure]{labelformat=figsc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{stfloats}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{gris}{gray}{0.40}
+\definecolor{ok}{HTML}{00805e}
+\definecolor{ko}{HTML}{c23b22}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\figurename}{Figure}\renewcommand{\refname}{Références}}
+
+% Titres à la manière Hindawi : «~1. Introduction~» en gras, sous-sections «~3.1. Titre.~» en italique, sur la ligne.
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titleformat{\subsection}[runin]{\normalfont\itshape}{\thesubsection.}{0.35em}{}[.]
+\titlespacing*{\subsection}{0pt}{6pt}{0.5em}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setlist{itemsep=0pt,topsep=2pt,leftmargin=1.4em}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.1em}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\textfloatsep}{9pt}
+\setlength{\dbltextfloatsep}{9pt}
+\setlength{\floatsep}{7pt}
+\setlength{\intextsep}{7pt}
+\emergencystretch=1.5em
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RE]{\small LightShift-PatchCore}
+\fancyhead[LO]{\small Module Machine Learning — ENSA Berrechid}
+\fancyhead[RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{premiere}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+\input{generated/macros.tex}
+\input{generated/macros_suite.tex}
+
+\begin{document}
+\twocolumn[{%
+\thispagestyle{premiere}
+\begin{minipage}[t]{0.62\textwidth}\small
+ENSA Berrechid — Université Hassan 1\textsuperscript{er}\\
+Module Machine Learning, cycle ingénieur ISIBD, semestre 9\\
+Projet EQ09, année universitaire 2026–2027\\
+\url{https://github.com/WissalCHEIKH/LightShift-PatchCore}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}\raggedleft\vspace{-2pt}\includegraphics[height=1.35cm]{logos/logo_ensab.png}\end{minipage}
+
+\vspace{1.0cm}
+{\fontsize{19}{22}\selectfont\itshape Article de recherche\par}
+\vspace{4pt}
+{\fontsize{19.5}{24}\selectfont\bfseries LightShift-PatchCore : détection d'anomalies industrielles robuste aux changements d'éclairage
+par normalisation des caractéristiques et recalibration conforme du seuil\par}
+
+\vspace{14pt}
+\begin{center}
+{\large\bfseries Salma Bouziane Ouaritini,\textsuperscript{\normalfont 1} Radwa Tourabi,\textsuperscript{\normalfont 1}
+et Wissal Cheikh\textsuperscript{\normalfont 1}\par}
+\end{center}
+\vspace{2pt}
+{\small\itshape\leftskip=1.6cm
+\textsuperscript{1}Filière Ingénierie des Systèmes d'Information et Big Data, École Nationale des Sciences Appliquées de Berrechid,
+Université Hassan 1\textsuperscript{er}, Berrechid, Maroc\par}
+
+\vspace{8pt}
+{\small\leftskip=1.6cm
+Encadré par : Pr. Hamid Hrimech (Laboratoire d'Analyse et Modélisation des Systèmes et Aide à la Décision, ENSA de Berrechid,
+Université Hassan 1\textsuperscript{er}) et Madame Amina\par
+\vspace{6pt}
+Version finale : janvier 2027\par
+\vspace{6pt}
+Code, partitions, scores par image et résultats : dépôt GitHub ci-dessus. Les images MVTec AD et MVTec AD 2 restent sous licence
+CC BY-NC-SA 4.0 et ne sont pas redistribuées.\par}
+
+\vspace{10pt}
+{\small\leftskip=1.6cm\rightskip=0pt
+Un détecteur d'anomalies comme PatchCore apprend à quoi ressemble une pièce saine et signale ce qui s'en écarte. En usine, la lumière
+change ; sous un nouvel éclairage, PatchCore prend des pièces saines pour des pièces défectueuses. Sur MVTec AD (\texttt{metal\_nut},
+\texttt{screw}, \texttt{transistor}, \texttt{carpet}) et 15 éclairages synthétiques, il trouve encore \RVanRecall{} des défauts mais
+rejette \RVanFPR{} des pièces saines. Nous montrons que le problème est surtout un problème de \emph{seuil} : l'AUROC ne perd que
+\RMinAurocDrop{} à \RMaxAurocDrop{} selon la famille d'éclairage. Sur un protocole commun (partitions figées et disjointes, choix de la
+méthode sur la validation seulement, \RNGrainesTexte, hypothèses écrites avant les calculs), la combinaison d'une normalisation des
+caractéristiques (Instance Norm) et d'un seuil conforme recalculé sur quelques pièces saines ramène les fausses alertes à \RSelFPR{}
+pour un rappel de \RSelRecall{} ; son gain sur la recalibration seule est établi ($\Delta$F1 = \RSelDeltaBtrois{}
+[\RSelDeltaBtroisLo{} ; \RSelDeltaBtroisHi], Wilcoxon apparié $p$ \RTestMaxP). Elle dépasse une méthode d'adaptation récente (DUA)
+et un modèle de nature différente (STFPM) sur les mêmes images, et son gain se retrouve, sans nouveau réglage, sur trois catégories
+jamais utilisées (F1 \RExtraSelFone). Sous de vrais éclairages (MVTec AD 2), la correction n'aide plus : elle vaut pour des changements
+de lumière globaux. Une application web exécute les modèles évalués et redonne exactement les scores de l'étude (144 analyses sur 144).
+\par}
+\vspace{14pt}
+}]
+
+% ============================================================================ 1
+\section{Introduction}
+Sur une ligne de contrôle, une caméra photographie chaque pièce et un modèle répond «~conforme~» ou «~défaut~».
+PatchCore~\cite{patchcore} est l'une des méthodes de référence, car il n'a besoin que de pièces saines : il garde une banque de
+petits morceaux (patchs) d'images saines et, pour une nouvelle pièce, cherche pour chaque patch son plus proche voisin dans la
+banque. Le score est la plus grande de ces distances, et un \emph{seuil} transforme ce score en décision. Or la banque a été remplie
+sous une lumière donnée : sous une lumière plus sombre, plus jaune ou avec une ombre, même un patch sain s'éloigne de ses voisins, le
+score monte pour toutes les pièces et le seuil appris déclenche des fausses alertes en série, c'est-à-dire des arrêts de ligne.
+
+Sur MVTec AD «~propre~», PatchCore est presque saturé~\cite{mvtec} ; son point faible documenté est le changement de
+distribution~\cite{mvtecc,mvtecad2}. Nous séparons deux problèmes que la littérature mélange souvent : le \emph{classement} (les
+pièces défectueuses restent-elles mieux notées que les saines ? mesuré par l'AUROC) et la \emph{calibration} (le seuil choisi sous
+l'éclairage de référence reste-t-il valable ? mesurée par le FPR et le F1 à seuil fixé). Six questions guident l'étude : d'où vient
+la dégradation (QR1) ; classement ou calibration (QR2) ; quelle brique aide quoi (QR3) ; combien d'images cibles il faut (QR4) ; à
+quel coût (QR5) ; où sont les limites (QR6).
+
+Les contributions de ce travail sont les suivantes. (1) Une analyse diagnostique qui montre que la dégradation de PatchCore sous
+changement photométrique est d'abord une dérive de calibration. (2) Une méthode légère, sans réentraînement, qui combine
+normalisation des caractéristiques et seuil conforme, avec une mesure de la garantie de couverture \emph{en pratique}, y compris
+quand elle échoue. (3) Une étude de sensibilité au nombre de pièces saines disponibles sous le nouvel éclairage. (4) Une validation
+externe sous éclairages réels et sur trois catégories jamais vues, qui borne la portée du résultat. (5) Un protocole et une
+application reproductibles : chaque chiffre de cet article est recalculable depuis les scores par image.
+
+La suite de l'article est organisée ainsi. La section~\ref{sec:related} présente les travaux connexes. La section~\ref{sec:methodo}
+décrit les méthodes et le protocole. La section~\ref{sec:results} donne les résultats expérimentaux, la section~\ref{sec:discussion}
+les discute avec l'application livrée, et la section~\ref{sec:conclusion} conclut.
+
+% ============================================================================ 2
+\section{Travaux connexes}\label{sec:related}
+\textbf{Détection par banque mémoire.} PatchCore~\cite{patchcore} compare des patchs à une banque de caractéristiques pré-entraînées
+réduite par coreset. Les méthodes professeur--élève, comme STFPM~\cite{stfpm} ou Reverse Distillation, apprennent au contraire un
+réseau qui imite un professeur sur les images saines ; STFPM nous sert de modèle de nature différente.
+
+\textbf{Robustesse au décalage de distribution.} MVTec-C~\cite{mvtecc} corrompt les images de MVTec AD et montre que PatchCore se
+dégrade selon le type de corruption ; MVTec AD 2~\cite{mvtecad2} photographie de vraies scènes sous plusieurs éclairages. Cao et
+al.~\cite{cao} traitent la détection sous décalage comme un problème de généralisation hors distribution, en apprenant des
+représentations invariantes à partir d'augmentations, ce qui suppose de connaître la forme du décalage ; c'est aussi l'esprit de
+notre banque invariante B1.
+
+\textbf{Adaptation au moment du test.} AdaBN~\cite{adabn} réestime les statistiques de BatchNorm sur le domaine cible ;
+DUA~\cite{dua} le fait en continu, image par image ; Deep CORAL~\cite{coral} aligne moyennes et covariances. Au plus proche de notre
+sujet, RoDA~\cite{roda} aligne, pour une méthode à banque mémoire, les distributions source et cible avec une distance de Sinkhorn
+robuste. Ces travaux corrigent les \emph{caractéristiques} et mesurent surtout l'AUROC ; ils ne disent pas si le seuil de décision
+reste valable.
+
+\textbf{Prédiction conforme.} Un seuil conforme calculé sur $n$ exemples sains garantit, si ces exemples sont échangeables avec les
+pièces contrôlées, un taux de fausses alertes au plus égal à $\alpha$ en moyenne~\cite{conformal} ; Bates et al.~\cite{bates} en font
+un test de valeurs aberrantes. Le tableau~\ref{tab:related} résume ces travaux. Nous combinons ces deux familles, simples et connues,
+et nous mesurons ce qu'aucune ne mesure seule : si la promesse $\alpha$ tient sous un nouvel éclairage, combien de pièces saines il
+faut, et où elle cesse de tenir.
+
+\begin{table*}[t]\centering\small
+\caption{Synthèse des travaux connexes et de ce qu'ils laissent ouvert pour notre question.}\label{tab:related}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm}c>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.1cm}}
+\toprule
+Travail & Année & Approche & Mesures & Ce qui reste ouvert \\
+\midrule
+Roth et al.~\cite{patchcore} (PatchCore) & 2022 & Banque mémoire de patchs, coreset & AUROC image et pixel & Aucun changement d'éclairage \\
+Wang et al.~\cite{stfpm} (STFPM) & 2021 & Professeur--élève, pyramide de caractéristiques & AUROC, PRO & Idem \\
+Wang et al.~\cite{mvtecc} (MVTec-C) & 2023 & Banc d'essai : MVTec AD corrompu & Robustesse des détecteurs & Mesure la chute, ne la corrige pas \\
+Heckler-Kram et al.~\cite{mvtecad2} & 2026 & Jeu MVTec AD 2, éclairages réels & Référence d'évaluation & Pas de méthode de correction \\
+Cao et al.~\cite{cao} & 2023 & Représentations invariantes par augmentations & AUROC & Suppose de connaître le décalage \\
+Li et al.~\cite{adabn} (AdaBN) & 2016 & Statistiques BatchNorm réestimées & Exactitude (classification) & Seuil de décision non étudié \\
+Sun et Saenko~\cite{coral} (CORAL) & 2016 & Alignement des covariances & Exactitude (classification) & Idem \\
+Mirza et al.~\cite{dua} (DUA) & 2022 & BatchNorm mise à jour image par image & Exactitude & Idem \\
+Liao et al.~\cite{roda} (RoDA) & 2025 & Alignement Sinkhorn robuste, banque mémoire & AUROC & Idem \\
+Angelopoulos et Bates~\cite{conformal} ; Bates et al.~\cite{bates} & 2021, 2023 & Prédiction conforme, p-valeurs conformes &
+Couverture, taux d'erreur & Pas évalué sous changement d'éclairage industriel \\
+\midrule
+\textbf{Ce travail} & 2027 & B1, B2 (4 variantes), B3 sur PatchCore & Rappel, FPR face à $\alpha$, F1, AUROC, AP, AU-PRO, coûts & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ============================================================================ 3
+\section{Méthodologie}\label{sec:methodo}
+\subsection{PatchCore (Vanilla)} WideResNet50-2 pré-entraîné (ImageNet), couches 2 et 3 moyennées sur un voisinage $3\times3$,
+images de 256\,px, coreset glouton de 10\,\% des patchs. Score d'image : distance maximale d'un patch à son plus proche voisin ;
+carte lissée ($\sigma = 4$) pour la localisation.
+
+\subsection{B3 : seuil conforme} Sous la nouvelle lumière, on prend $n$ pièces \emph{saines}, on trie leurs scores
+$s_{(1)} \le \dots \le s_{(n)}$ et
+\[
+  k = \left\lceil (n+1)(1-\alpha) \right\rceil, \qquad \text{seuil} = s_{(k)} .
+\]
+Une pièce est déclarée défectueuse si son score dépasse $s_{(k)}$. Si les pièces contrôlées sont échangeables avec les pièces de
+calibration, le FPR est au plus $\alpha$ en moyenne ; si $k > n$, le seuil est infini (il faut au moins 9 images pour
+$\alpha = \RAlpha$). B3 ne touche pas aux scores, donc pas à l'AUROC.
+
+\subsection{B2 : aligner les caractéristiques} (a) \textbf{AdaBN} : statistiques de BatchNorm réestimées sur des images saines
+cibles ; (b) \textbf{Instance Norm} : chaque image est normalisée canal par canal dans l'espace des caractéristiques, sans aucune
+donnée cible ; (c) \textbf{CORAL} : moyenne et covariance des patchs cibles ramenées sur celles de la source ; plus
+\textbf{Flat-field}, exploratoire, pour l'ombrage. Chaque variante est évaluée seule et avec B3.
+
+\subsection{B1 : banque invariante à budget égal} La banque est construite sur les images saines et sur deux copies éclairées au
+hasard (5 familles) ; le coreset garde \textbf{exactement autant de patchs} que Vanilla, pour qu'un gain ne vienne pas d'une mémoire
+plus grande.
+
+\subsection{Partitions figées avant toute transformation} Par image d'origine et par graine, \texttt{train/good} donne la banque
+(60\,\%), l'adaptation B2 (20\,\%) et la calibration B3 (20\,\%) ; \texttt{test} donne la validation (30\,\%) et le test (70\,\%,
+stratifié par type de défaut). Chaque fichier est identifié par son empreinte SHA-256 ; une image ne peut jamais avoir deux rôles.
+
+\subsection{Règle de choix écrite avant le test} La méthode finale est celle de meilleur F1 moyen \emph{sur la validation}, parmi
+celles dont le FPR reste $\le \alpha + 0{,}05$. Le test n'est lu qu'une fois. L'«~oracle~» (meilleur seuil a posteriori) n'est qu'un
+diagnostic.
+
+\subsection{Mesures et statistiques} Rappel et FPR toujours ensemble, F1, AUROC, AP, écart de calibration FPR $-\ \alpha$ ; AU-PRO et
+AUROC pixel pour la localisation ; latence médiane et p95, taille de la banque, temps de calibration. Nous utilisons
+\RNGrainesTexte{} (\RGraines), qui font varier le découpage et le coreset, soit \RNBlocs{} blocs (graine $\times$ catégorie $\times$
+éclairage modifié). Intervalles à 95\,\% par bootstrap \emph{apparié} (2000 tirages sur les mêmes images pour toutes les méthodes) et
+test de Wilcoxon apparié sur les blocs avec correction de Holm.
+
+\subsection{Hypothèses écrites avant les calculs} Chaque prédiction a été déposée dans le dépôt, datée, avec ce qui la réfuterait,
+avant l'exécution correspondante ; leur verdict figure au tableau~\ref{tab:hyp}, sans modification a posteriori.
+
+% ============================================================================ 4
+\section{Résultats expérimentaux}\label{sec:results}
+\subsection{Données et éclairages} MVTec AD~\cite{mvtec} : trois objets (\texttt{metal\_nut}, \texttt{screw}, \texttt{transistor}) et
+une texture (\texttt{carpet}). Cinq familles d'éclairage (luminosité, contraste, gamma, température de couleur, gradient d'ombrage),
+trois intensités chacune, appliquées après redimensionnement : 15 conditions modifiées plus la lumière d'origine
+(tableau~\ref{tab:eclairages}).
+
+\begin{table}[t]\centering\small
+\caption{Les 15 éclairages modifiés (3 intensités par famille).}\label{tab:eclairages}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Famille & Intensité 1 & 2 & 3 \\
+\midrule
+Luminosité (image $\times f$) & $f = 0{,}8$ & $0{,}6$ & $0{,}4$ \\
+Contraste (autour de 0,5) & $0{,}8$ & $0{,}6$ & $0{,}4$ \\
+Gamma ($x^\gamma$) & $\gamma = 0{,}7$ & $1{,}5$ & $2{,}0$ \\
+Température de couleur (R, G, B) & $(1{,}1 ; 1 ; 0{,}9)$ & $(1{,}2 ; 1 ; 0{,}8)$ & $(1{,}3 ; 1 ; 0{,}7)$ \\
+Ombrage (gradient horizontal) & force $0{,}2$ & $0{,}4$ & $0{,}6$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table*}[t]\centering
+\caption{Hypothèses écrites avant les calculs et leur verdict (\RNbHypConfirmees{} confirmées sur \RNbHyp{} pour l'étude principale).}\label{tab:hyp}
+\resizebox{0.92\textwidth}{!}{\input{generated/tab_hypotheses.tex}}\\[4pt]
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{7.8cm}>{\raggedright\arraybackslash}p{6.4cm}}
+\toprule
+Id & Prédiction ajoutée ensuite (écrite avant son propre calcul) & Verdict \\
+\midrule
+H8 & Sous flou et perspective, Instance Norm n'améliore pas l'AUROC (gain $\le$ +0,005) & \RHhuitVerdict \\
+H9 & Les anomalies logiques sont moins bien détectées (rappel plus bas d'au moins 0,05) & \RHneufVerdict{} : \RHneufFlip{} et \RHneufMis{} \\
+H10 & Sur bottle, tile et wood, la méthode figée fait mieux que B3 et que Vanilla & \RHdixVerdict \\
+A1--A4 & MVTec AD 2 : trop de fausses alertes d'origine ; Instance Norm et B1 aident ; B3 sur les autres éclairages & A1--A3 réfutées,
+A4 réfutée en partie \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Environnement de calcul} Les expériences ont tourné sur Kaggle (\RGPU, commit \texttt{\RCommit}) ; l'application a été
+exécutée sur un ordinateur portable sans carte graphique. Le code est écrit en Python (PyTorch, timm, scikit-learn) ; le suivi des
+expériences utilise MLflow.
+
+\subsection{Résultat principal} Sans correction, PatchCore trouve presque tous les défauts (rappel \RVanRecall) mais rejette \RVanFPR{}
+des pièces saines, contre \RVanFPRClean{} sous la lumière d'origine (tableau~\ref{tab:test}, figure~\ref{fig:rappel-fpr}). B3 seul
+ramène les fausses alertes à \RBtroisFPR. La méthode retenue sur la validation, \textbf{\RSelection}, descend à \RSelFPR{} pour un
+rappel de \RSelRecall{} : face à B3, $\Delta$F1 = \RSelDeltaBtrois{} [\RSelDeltaBtroisLo{} ; \RSelDeltaBtroisHi]. Bloc par bloc, elle
+a un meilleur F1 que B3 dans \RTestSelBtroisFone{} des \RTestNBlocs{} blocs et moins de fausses alertes dans \RTestSelBtroisFPR{} ;
+les huit comparaisons fixées à l'avance ont toutes $p$ (Holm) \RTestMaxP. Le prix est visible : face à Vanilla, la méthode retenue
+perd \RPerteSel{} points de rappel. C'est le compromis d'un seuil qui vise $\alpha = 10\,\%$ : manquer quelques défauts peu visibles
+pour ne plus arrêter la ligne sur des pièces saines.
+
+\begin{table*}[t]\centering
+\caption{Test, 15 éclairages modifiés, intervalles bootstrap appariés à 95\,\% ; méthode retenue sur la validation en gras.}\label{tab:test}
+\resizebox{0.86\textwidth}{!}{\input{generated/tab_test_ic.tex}}
+\end{table*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_rappel_fpr.pdf}
+\caption{Test, 15 éclairages modifiés : rappel contre taux de fausses alertes, intervalles à 95\,\%. Pointillés : la promesse
+$\alpha$ du seuil conforme.}\label{fig:rappel-fpr}
+\end{figure}
+
+\subsection{QR1 et QR2 : un problème de seuil plus que de classement} L'AUROC de Vanilla ne baisse que de \RMinAurocDrop{} à
+\RMaxAurocDrop{} selon la famille (\RVanAurocClean{} $\to$ \RVanAurocShift{} en moyenne) : le score \emph{classe} encore bien les
+pièces. En revanche, le F1 avec le seuil d'origine est loin du F1 de l'oracle (figure~\ref{fig:qr2}) : le seuil n'est plus au bon
+endroit. La dérive des statistiques de canal est corrélée à cette baisse (Spearman $\rho$ = \RRhoLayerTwo{} pour le F1 à la couche 2,
+\RRhoLayerTwoAuroc{} pour l'AUROC) : la lumière déplace les statistiques des caractéristiques, ce qui décale surtout les scores.
+L'ombrage fait exception : c'est un gradient spatial, que les corrections canal par canal ne peuvent pas effacer.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_qr2.pdf}
+\caption{Par famille d'éclairage : F1 avec le seuil d'origine, le seuil B3 et le seuil oracle (à gauche) ; AUROC sous lumière
+d'origine et modifiée (à droite).}\label{fig:qr2}
+\end{figure*}
+
+\subsection{QR3 : quelle brique aide quoi ?} Le tableau~\ref{tab:qr3} sépare les deux problèmes. \textbf{B3} corrige la calibration
+(FPR \RQRtroisBtroisFPR) sans toucher au classement, mais ne tient pas seul la promesse $\alpha$. \textbf{Instance Norm} améliore les
+deux (AUROC \RQRtroisINAuroc) sans aucune donnée cible, ce qui explique que sa combinaison avec B3 soit la meilleure. \textbf{AdaBN}
+dégrade le classement (\RQRtroisAdaAuroc) : réestimer les statistiques de BatchNorm sur peu d'images ajoute du bruit. \textbf{B1}, à
+budget égal, apporte \RQRtroisBunAuroc{} d'AUROC mais triple le temps de construction. Contrairement à notre hypothèse (H3b), ce n'est
+donc pas l'alignement avec données cibles (AdaBN, CORAL) qui aide le plus, mais la normalisation par image.
+
+\begin{table}[t]\centering
+\caption{Chaque brique seule face à Vanilla (test, éclairages modifiés). $\Delta$AUROC : classement ; $\Delta$FPR : calibration.}\label{tab:qr3}
+\resizebox{\columnwidth}{!}{\input{generated/tab_qr3.tex}}
+\end{table}
+
+\begin{figure*}[t]\centering
+\fbox{\includegraphics[width=0.44\textwidth]{figures/reel_fausse_alerte_vis.png}}\hfill
+\fbox{\includegraphics[width=0.44\textwidth]{figures/reel_recalibration.png}}\\[5pt]
+\fbox{\includegraphics[width=0.44\textwidth]{figures/reel_trois_methodes.png}}\hfill
+\fbox{\includegraphics[width=0.44\textwidth]{figures/reel_derive.png}}
+\caption{Application avec les vrais modèles, sur de vraies photos MVTec AD. (a) Vis saine sous une ombre rejetée par le modèle
+d'origine (score 2,05, seuil 1,64). (b) Recalibration B3 avec 11 pièces saines : $k = \lceil 12 \times 0{,}9 \rceil = 11$, seuil
+2,12 $\to$ 2,49. (c) Les trois méthodes sur le même écrou sain sous lumière jaune. (d) Dérive du score sous les 15 éclairages.}\label{fig:app}
+\end{figure*}
+
+\subsection{QR4 : combien de pièces saines pour recalibrer ?} Sans recalibration ($n = 0$), la méthode retenue garde
+\RQRquatreZeroSel{} de fausses alertes (\RQRquatreZeroBtrois{} pour Vanilla). Avec 1 à 5 images, le seuil conforme est infini : plus
+rien n'est détecté. Dès $n = 10$, le FPR moyen de la méthode retenue se stabilise près de $\alpha$ (figure~\ref{fig:qr4}) ; à $n = 50$, seules 2
+catégories sur 4 ont assez d'images de calibration, d'où le saut de la dernière valeur. Le
+90\textsuperscript{e} centile du FPR à $n = 20$ reste à \RQRquatreBtrois{} pour B3 seul, contre \RQRquatreSel{} pour la méthode
+retenue : une recalibration malchanceuse coûte beaucoup moins quand les caractéristiques sont normalisées.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_qr4.pdf}
+\caption{Selon le nombre $n$ de pièces saines de calibration : FPR moyen (trait plein) et 90\textsuperscript{e} centile (pointillés),
+à gauche ; rappel moyen, à droite.}\label{fig:qr4}
+\end{figure}
+
+\textit{Limite de la garantie.} Elle est \emph{marginale} et suppose l'échangeabilité. Si l'on recalibre sous l'intensité 1 et que
+la lumière continue de baisser jusqu'à l'intensité 3, le FPR de B3 monte à \RExchBtrois{} (\RExchBtroisOk{} si l'on recalibre sur
+place) ; la méthode retenue résiste mieux (\RExchSel) mais dépasse aussi $\alpha$.
+
+\subsection{QR5 : coût} B2 et B3 ne coûtent presque rien à l'inférence (\RLatVan{} ms par image, p95 \RLatVanP{} ms, GPU T4) ;
+recalibrer B3 prend environ deux secondes par éclairage. B1 garde la même latence mais construit sa banque en \RFitBun{} s contre
+\RFitVan{} s. Seul Flat-field ajoute un surcoût notable (environ +24\,\% en p95) sans aucun gain. Sur processeur seul (ordinateur
+portable, sans carte graphique), l'application avec les vrais modèles répond en 553 ms médian par analyse (p95 : 688 ms, 510
+analyses), envoi de l'image et carte de chaleur compris.
+
+\subsection{QR6 : où les méthodes échouent} \textbf{Ombrage} : les défauts manqués se concentrent sur les rayures fines de
+\texttt{screw}, qu'un gradient d'ombre noie dans les variations normales de la vis. \textbf{Anomalies logiques} (pièce intacte mais
+retournée ou mal placée) : nous prédisions qu'elles seraient plus mal détectées (H9) ; c'est \RHneufVerdict{} : l'écrou retourné est
+trouvé à \RHneufFlip{} (\RHneufFlipAutres{} pour les autres défauts de l'écrou), le transistor déplacé à \RHneufMis{}
+(\RHneufMisAutres). \textbf{Flou et perspective} (H8) : sous flou, le gain d'AUROC d'Instance Norm est de \RHhuitFlouGain{}, sous
+perspective de \RHhuitPerspGain{} ; H8 \RHhuitVerdict{} ; mais sous flou fort, le rappel de la méthode retenue tombe à 65\,\% et son
+F1 à 0,711 : ces décalages non photométriques restent hors de portée.
+
+\subsection{Ablations} Les ablations demandées (validation, graine 42, intensité 3) confirment les choix : les couches 2 et 3 ensemble
+classent mieux que chacune seule (tableau~\ref{tab:abl-couches}) ; à budget mémoire égal, agrandir le coreset au-delà de 10\,\% apporte
+peu, et B1 améliore l'AUROC sous éclairage modifié à 10 et 25\,\% (+0,023 et +0,026) mais pas à 1\,\% (tableau~\ref{tab:abl-coreset}).
+Chaque famille d'augmentation de B1 aide surtout sur son propre éclairage : sous ombrage, le gain d'AUROC passe de +0,057 à +0,046 sans
+la famille «~ombrage~», et la température de couleur est la seule famille où B1 n'aide pas (−0,007). Le nombre d'images cibles est
+traité par QR4 et le choix de la variante de B2 par QR3.
+
+\begin{table}[t]\centering
+\caption{Ablation des couches (validation, graine 42, intensité 3).}\label{tab:abl-couches}
+\resizebox{\columnwidth}{!}{\input{generated/tab_abl_couches.tex}}
+\end{table}
+\begin{table}[t]\centering
+\caption{Taille du coreset, avec et sans B1, à budget mémoire égal.}\label{tab:abl-coreset}
+\resizebox{\columnwidth}{!}{\input{generated/tab_abl_coreset.tex}}
+\end{table}
+
+\subsection{Validation externe sous éclairages réels (MVTec AD 2)} Protocole et hypothèses A1--A4 figés avant le calcul :
+\texttt{sheet\_metal} et \texttt{fruit\_jelly}, graine 42, banque et seuil appris sous l'éclairage régulier, test sur la partie
+publique étiquetée (\texttt{test\_public}), modèle inchangé. Le résultat est \textbf{défavorable} (tableau~\ref{tab:ad2}). Sous de
+vrais éclairages, Vanilla ne déclenche pas trop de fausses alertes (FPR \RADVanFPR) : A1 est réfutée ; le problème est le rappel
+(\RADVanRecall). Instance Norm fait perdre des défauts ($\Delta$F1 = \RADINDelta{} [\RADINDeltaLo{} ; \RADINDeltaHi]) et B1 aussi
+(\RADBunDelta{} [\RADBunDeltaLo{} ; \RADBunDeltaHi]). Seule la recalibration sur les autres éclairages remonte le rappel
+(\RADBtroisRecall, F1 \RADBtroisFone{} contre \RADVanFone).
+
+\begin{table}[t]\centering
+\caption{MVTec AD 2, tous les éclairages modifiés réunis (35 pièces saines, 120 défauts), intervalles bootstrap appariés.}\label{tab:ad2}
+\resizebox{\columnwidth}{!}{\input{generated/tab_ad2.tex}}
+\end{table}
+
+\subsection{Comparaison avec DUA et STFPM} Sur la graine 42 et les mêmes images, la méthode retenue reste devant
+(tableau~\ref{tab:cmp}) : F1 \RCompSelFone{} contre \RCompDuaFone{} pour DUA~\cite{dua} et \RCompStfpmFone{} pour
+STFPM~\cite{stfpm}, et tous les écarts excluent 0. Mettre à jour les statistiques de BatchNorm image par image n'efface pas l'effet de
+la lumière sur les caractéristiques de PatchCore, et lui ajouter B3 fait perdre du rappel ; STFPM, de la même famille
+professeur--élève que Reverse Distillation cité par le sujet, classe moins bien les pièces (AUROC \RCompStfpmAuroc{} contre
+\RCompSelAuroc).
+
+\begin{table*}[t]\centering
+\caption{Graine 42, mêmes images que l'étude : méthode d'adaptation récente (DUA) et modèle de nature différente (STFPM).}\label{tab:cmp}
+\resizebox{0.9\textwidth}{!}{\input{generated/tab_comparaisons.tex}}
+\end{table*}
+
+\subsection{Généralisation à trois catégories jamais vues} Sans aucun nouveau réglage, sur \RExtraCats{} (hypothèse H10), le gain se
+retrouve (tableau~\ref{tab:extra}) : fausses alertes de \RExtraVanFPR{} à \RExtraSelFPR{}, F1 \RExtraSelFone{} contre
+\RExtraBtroisFone{} pour B3 seul ($\Delta$F1 = \RExtraDeltaFone{} [\RExtraDeltaFoneLo{} ; \RExtraDeltaFoneHi]). Réserve : le bois,
+texture très variable, garde \RExtraWoodFPR{} de fausses alertes.
+
+\begin{table}[t]\centering
+\caption{\RExtraCats, graine 42, méthode figée ; H10 \RHdixVerdict.}\label{tab:extra}
+\resizebox{\columnwidth}{!}{\input{generated/tab_extra.tex}}
+\end{table}
+
+\subsection{Jalons GO/NO-GO} \textbf{GO/NO-GO 1} (reproduire PatchCore à $\pm$ 1 point des valeurs publiées sur 3 catégories) :
+\textbf{GO} pour 3 catégories sur 4 ; \texttt{screw} est à −3,9 points, sa banque n'utilisant que 60\,\% des images saines.
+\textbf{GO/NO-GO 2} (au moins une brique améliore la métrique cible) : \textbf{GO}, \RSelDeltaVan{} de F1 face à Vanilla et
+\RSelDeltaBtrois{} face à B3, intervalles au-dessus de 0. \textbf{GO/NO-GO 3} (reproduction par une équipe paire) : guide et
+notebooks prêts, reproduction pas encore faite.
+
+
+
+% ============================================================================ 5
+\section{Discussion}\label{sec:discussion}
+\subsection{Interprétation} Sous un changement de lumière global, PatchCore classe encore bien les pièces, mais son seuil n'est plus au
+bon endroit : c'est d'abord un problème de calibration. Recalculer le seuil avec une dizaine de pièces saines (B3) est la correction
+la plus simple ; normaliser les caractéristiques par image (Instance Norm) la rend plus stable et ramène le classement. Sous de vrais
+éclairages, l'explication plausible, non testée, est qu'un éclairage réel n'est pas une transformation globale de la couleur
+(surexposition qui sature, lumière rasante, reflets) : en effaçant les statistiques de chaque image, Instance Norm efface aussi une
+partie du signal des défauts. \textbf{Notre recommandation est donc conditionnelle} : changement de lumière global $\to$ Instance Norm
++ B3 ; éclairage réel complexe $\to$ B3 seul.
+
+\subsection{Application et vérification} L'étude est livrée sous forme d'une API FastAPI (\texttt{/predict}, \texttt{/calibrate},
+\texttt{/health}, \texttt{/metrics}, \texttt{/drift}, \texttt{/history}) et d'une interface web en six onglets : inspection,
+recalibration, dérive des scores, historique, surveillance et résultats de l'étude (figure~\ref{fig:app}). L'application charge les
+vrais modèles de l'étude ; le script \texttt{verify\_app} envoie de vraies photos MVTec AD à l'API et compare chaque score à celui du
+protocole : \textbf{144 analyses sur 144} sont identiques (écart relatif maximal $9{,}1\times10^{-6}$). Docker, intégration continue
+(128 tests), suivi MLflow et une vidéo de démonstration de 5 min 40 complètent le dépôt.
+
+
+
+\subsection{Limites} Quatre catégories dans l'étude principale (trois de plus sur une seule graine) ; éclairages synthétiques, et la
+correction ne tient pas sous les vrais éclairages testés ; les 15 conditions réutilisent les mêmes images d'origine et ne sont pas
+indépendantes ; les intervalles gardent les seuils fixes (la variabilité de la calibration est étudiée à part, QR4) ; pas
+d'adaptateur appris (B4, optionnel) ni de test sur VisA (facultatif) ; latence détaillée par variante sur processeur non mesurée ;
+reproduction par une équipe paire (GO/NO-GO 3) préparée mais pas faite.
+
+% ============================================================================ 6
+\section{Conclusions}\label{sec:conclusion}
+Ce travail montre que la dégradation de PatchCore sous changement de lumière est d'abord une dérive du seuil. Une correction légère,
+sans réentraînement, qui combine une normalisation des caractéristiques par image et un seuil conforme recalculé sur une dizaine de
+pièces saines, ramène les fausses alertes de \RVanFPR{} à \RSelFPR{} pour un rappel de \RSelRecall ; elle dépasse DUA et STFPM sur les
+mêmes images et se généralise à trois catégories jamais vues. Elle a des limites claires : elle doit être refaite à chaque changement
+de lumière, elle manque des défauts fins sous ombrage, et sous de vrais éclairages seule la recalibration aide. Pour une usine, le
+message est : surveiller la dérive des scores des pièces saines, recalibrer dès qu'elle apparaît, et vérifier par catégorie que le
+rappel reste acceptable. Les perspectives sont une normalisation locale (par zone) pour les éclairages réels, davantage de catégories
+MVTec AD 2 et de graines, le jeu VisA et un adaptateur appris (B4).
+
+\section*{Disponibilité des données}
+L'étude utilise les jeux publics MVTec AD (\url{https://www.mvtec.com/company/research/datasets/mvtec-ad}) et MVTec AD 2, sous
+licence CC BY-NC-SA 4.0. Les partitions (avec empreintes SHA-256), les scores par image, les résultats, les notebooks Kaggle et le code
+de l'application sont disponibles dans le dépôt \url{https://github.com/WissalCHEIKH/LightShift-PatchCore}.
+
+\section*{Conflits d'intérêts}
+Les auteures déclarent n'avoir aucun conflit d'intérêts.
+
+\section*{Remerciements}
+Nous remercions Pr. Hamid Hrimech, notre encadrant dans le module Machine Learning, pour le sujet proposé et ses remarques lors de
+l'évaluation intermédiaire, ainsi que Madame Amina pour son aide, sa disponibilité et ses précieux conseils tout au long de ce projet.
+Le calcul sur GPU a été fourni par la plateforme Kaggle.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0.5pt}
+\bibitem{patchcore} K. Roth, L. Pemula, J. Zepeda, B. Schölkopf, T. Brox et P. Gehler, «~Towards total recall in industrial anomaly
+detection~», in \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2022.
+\bibitem{mvtec} P. Bergmann, M. Fauser, D. Sattlegger et C. Steger, «~MVTec AD — A comprehensive real-world dataset for unsupervised
+anomaly detection~», in \emph{Proceedings of CVPR}, 2019.
+\bibitem{mvtecad2} L. Heckler-Kram, J.-H. Neudeck, U. Scheler, R. König et C. Steger, «~The MVTec AD 2 dataset: advanced scenarios for
+unsupervised anomaly detection~», \emph{International Journal of Computer Vision}, 2026, arXiv:2503.21622.
+\bibitem{mvtecc} P. Wang, W. Zhai, Y. Cao et al., «~Robustness benchmark for unsupervised anomaly detection models~»,
+\emph{Journal of University of Science and Technology of China}, 2023, DOI 10.52396/JUSTC-2022-0165.
+\bibitem{cao} T. Cao, J. Zhu et G. Pang, «~Anomaly detection under distribution shift~», in \emph{Proceedings of the IEEE/CVF
+International Conference on Computer Vision (ICCV)}, 2023.
+\bibitem{roda} J. Liao, X. Xu, Y. Su, R.-C. Tu, Y. Liu, D. Tao et X. Yang, «~Robust distribution alignment for industrial anomaly
+detection under distribution shift~», arXiv:2503.14910, 2025.
+\bibitem{adabn} Y. Li, N. Wang, J. Shi, J. Liu et X. Hou, «~Revisiting batch normalization for practical domain adaptation~»,
+arXiv:1603.04779, 2016.
+\bibitem{dua} M. J. Mirza, J. Micorek, H. Possegger et H. Bischof, «~The norm must go on: dynamic unsupervised domain adaptation by
+normalization~», in \emph{Proceedings of CVPR}, 2022.
+\bibitem{coral} B. Sun et K. Saenko, «~Deep CORAL: correlation alignment for deep domain adaptation~», in \emph{ECCV Workshops}, 2016.
+\bibitem{stfpm} G. Wang, S. Han, E. Ding et D. Huang, «~Student-teacher feature pyramid matching for anomaly detection~», in
+\emph{Proceedings of the British Machine Vision Conference (BMVC)}, 2021.
+\bibitem{conformal} A. N. Angelopoulos et S. Bates, «~A gentle introduction to conformal prediction and distribution-free uncertainty
+quantification~», arXiv:2107.07511, 2021.
+\bibitem{bates} S. Bates, E. Candès, L. Lei, Y. Romano et M. Sesia, «~Testing for outliers with conformal p-values~», \emph{Annals of
+Statistics}, vol. 51, no. 1, 2023.
+\end{thebibliography}
+
+\end{document}

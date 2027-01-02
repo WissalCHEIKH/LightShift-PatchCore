@@ -117,11 +117,11 @@ recalibration conforme, alignement des caractéristiques et banque invariante\pa
 \vfill
 \begin{minipage}[t]{0.55\linewidth}
 \textbf{Réalisé par :}\\[4pt]
-Radwa Tourabi\\ Wissal Cheikh\\ Salma Bouziane Ouaritini
+Salma Bouziane Ouaritini\\ Radwa Tourabi\\ Wissal Cheikh
 \end{minipage}\hfill
 \begin{minipage}[t]{0.4\linewidth}\raggedleft
 \textbf{Encadré par :}\\[4pt]
-\encadrant
+\encadrant\\ Madame Amina
 \end{minipage}
 \vspace{1.2cm}
 
@@ -136,6 +136,9 @@ Radwa Tourabi\\ Wissal Cheikh\\ Salma Bouziane Ouaritini
 Nous remercions \textbf{\encadrant}, notre encadrant dans le module Machine Learning, pour le sujet qu'il nous a proposé, pour ses
 remarques lors de l'évaluation intermédiaire, qui ont orienté toute la seconde partie du projet, et pour l'exigence de rigueur
 scientifique qu'il nous a transmise.
+
+Nous adressons aussi nos sincères remerciements à \textbf{Madame Amina} pour son aide, sa disponibilité et ses précieux conseils tout
+au long de ce projet.
 
 Nous remercions également l'ensemble du corps enseignant de l'École Nationale des Sciences Appliquées de Berrechid et de la filière
 Ingénierie des Systèmes d'Information et Big Data pour la formation qu'ils nous apportent, ainsi que les autres équipes du module,
@@ -294,7 +297,8 @@ Code & Dépôt GitHub (\texttt{src/protocol/}, \texttt{app/}) \\
 Journal d'expériences & \texttt{docs/JOURNAL.md} et suivi MLflow \\
 Rapport & Ce document \\
 Dépôt reproductible & Partitions figées, notebooks Kaggle, Docker, \texttt{docs/REPRODUIRE.md} \\
-Démonstration & Application web (chapitre~\ref{sec:app}) \\
+Démonstration & Application web avec les vrais modèles (chapitre~\ref{sec:app}) et vidéo de 5 min 40 dans \texttt{docs/video/} \\
+Vérification application = étude & \texttt{src/protocol/verify\_app.py} : 144 analyses sur 144 identiques \\
 API FastAPI, application, Docker, tests, CI, MLflow & Chapitre~\ref{sec:app} \\
 \bottomrule
 \end{tabular}
@@ -308,10 +312,10 @@ les méthodes B1 à B4 et les ablations ; un membre pour l'API, l'application, l
 \toprule
 Membre & Contribution \\
 \midrule
-Wissal Cheikh & Données MVTec AD, générateur des 5 familles d'éclairage, baseline anomalib et son analyse, diagnostic QR1 et QR2 \\
-Radwa Tourabi & Méthodes B2 (Instance Norm, AdaBN, CORAL, Flat-field), B3 (calibration conforme) et B1, ablations, QR3 et QR4 \\
 Salma Bouziane Ouaritini & Protocole commun (partitions, métriques, intervalles, tests appariés), exécution sur GPU, analyse des résultats
 et des coûts, validation MVTec AD 2, application (API, interface), tests, Docker, intégration continue, MLflow, démonstration \\
+Radwa Tourabi & Méthodes B2 (Instance Norm, AdaBN, CORAL, Flat-field), B3 (calibration conforme) et B1, ablations, QR3 et QR4 \\
+Wissal Cheikh & Données MVTec AD, générateur des 5 familles d'éclairage, baseline anomalib et son analyse, diagnostic QR1 et QR2 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -476,7 +480,9 @@ test) : un gain éventuel ne peut donc pas venir d'une banque plus grande. B1 es
 \item \textbf{DUA}~\cite{dua}, méthode d'adaptation récente : statistiques de BatchNorm mises à jour image par image avec un moment
       décroissant $m_k = \max(0{,}005 ; 0{,}1 \times 0{,}94^k)$ et 16 copies augmentées par image.
 \item \textbf{STFPM}~\cite{stfpm}, modèle de nature différente : professeur et élève ResNet-18 (couches 1 à 3), SGD (pas 0,4), carte =
-      produit des cartes de chaque couche, score = maximum.
+      produit des cartes de chaque couche, score = maximum. Le sujet cite EfficientAD ou Reverse Distillation en exemple ; STFPM
+      appartient à la même famille professeur--élève que Reverse Distillation, s'entraîne en quelques minutes sur un GPU gratuit et
+      dispose d'une implémentation de référence, ce qui a guidé ce choix.
 \end{itemize}
 Les deux sont évalués sur la graine 42, avec les mêmes images et la même analyse que l'étude (chapitre~\ref{sec:extensions}).
 
@@ -680,8 +686,10 @@ pièces saines.
 \end{table}
 B2 et B3 ne coûtent presque rien à l'inférence (environ \RLatVan{} ms par image, p95 \RLatVanP{} ms). B1 garde exactement autant de
 patchs que Vanilla : même latence, mais une construction environ trois fois plus longue (\RFitBun{} s contre \RFitVan{} s), à faire une
-seule fois. Recalibrer B3 prend environ deux secondes par éclairage. Seul Flat-field ajoute un surcoût notable sans gain. La mesure sur
-processeur seul est prête (\texttt{src.protocol.latency\_cpu}) mais n'a pas encore été lancée.
+seule fois. Recalibrer B3 prend environ deux secondes par éclairage. Seul Flat-field ajoute un surcoût notable sans gain. Sur processeur seul, l'application avec les vrais modèles, lancée sur un
+ordinateur portable sans carte graphique, répond en 553 ms médian par analyse (p95 : 688 ms, sur 510 analyses de la démonstration,
+envoi de l'image, changement de lumière et carte de chaleur compris) : c'est compatible avec un contrôle en ligne à la cadence d'une
+pièce par seconde. La mesure détaillée par variante (\texttt{src.protocol.latency\_cpu}) reste à lancer.
 
 \subsection{QR6 : anomalies logiques et résultats défavorables}
 Nous prédisions (H9) que les anomalies logiques (pièce intacte mais retournée ou mal placée) seraient plus mal détectées. C'est
@@ -922,27 +930,64 @@ Route & Rôle \\
 \caption{Routes de l'API (\texttt{docs/API\_CONTRACT.md}).}
 \end{table}
 
+\section{Organisation de l'interface}
+L'interface est organisée en six onglets, regroupés dans une barre latérale à gauche ; le haut de la page rappelle l'onglet ouvert, la
+pièce choisie (écrou, vis, transistor) et l'état du modèle chargé.
+\begin{table}[H]\centering\small
+\begin{tabular}{lp{11.6cm}}
+\toprule
+Onglet & Rôle \\
+\midrule
+Inspection & poser une pièce, changer la lumière (6 éclairages, 3 intensités), lire le verdict et les zones suspectes, comparer les trois méthodes \\
+Recalibration & recalculer la limite B3 à partir de pièces saines prises sous la nouvelle lumière, en choisissant le taux de fausses alertes toléré \\
+Dérive des scores & suivre le score de la pièce, rapporté à la limite de chaque méthode, sous les 15 lumières de l'expérience \\
+Historique & toutes les inspections, avec la limite utilisée et sa source ; erreurs par méthode ; export CSV \\
+Surveillance & état du service lu en direct dans l'API : modèle chargé, analyses, rejets, latences, limites actives \\
+Résultats de l'étude & les résultats du protocole, lus dans les fichiers de résultats (aucun chiffre écrit à la main) \\
+\bottomrule
+\end{tabular}
+\caption{Les six onglets de l'application.}
+\end{table}
+Toutes les captures de ce chapitre sont faites avec les vrais modèles de l'étude (graine 42) sur de vraies photos du jeu de test MVTec
+AD, chargées par l'application : l'indicateur en haut à droite affiche « Vrais modèles de l'étude ». Elles sont extraites de la vidéo de
+démonstration, enregistrée automatiquement par \texttt{scripts/enregistrer\_demo.py}.
+
 \section{Le banc d'inspection}
-Les captures suivantes sont faites en mode démonstration (pièces dessinées) : elles illustrent l'interface, pas des résultats
-expérimentaux. Avec les vrais modèles, les mêmes écrans affichent de vraies photos MVTec AD, avec le contour du vrai défaut.
-\capture[0.8]{cabine_defaut.png}{Pièce abîmée sous la lumière d'origine : défaut détecté et zones suspectes en rouge.}
-\capture[0.8]{cabine_lumiere_jaune.png}{La même lumière jaune trompe le modèle d'origine : une pièce saine est rejetée ; le conseil
-explique que c'est la lumière qui le trompe.}
-\capture{trois_methodes.png}{Comparaison côte à côte demandée par le sujet : même photo, même lumière, modèle d'origine, B3 et
-LightShift.}
-\capture{derive.png}{Vue de dérive des scores : pour chacune des 15 lumières, score de chaque méthode rapporté à sa limite (au-dessus de
-×1, la pièce est signalée).}
-\capture[0.85]{recalibration.png}{Recalibration B3 : 20 pièces saines sous la nouvelle lumière, la règle conforme prend le 19\textsuperscript{e}
-score ; le graphique montre pourquoi la limite bouge.}
-\capture[0.8]{cabine_apres_recal.png}{Après recalibration, la même pièce saine redevient conforme.}
-\capture{historique.png}{Historique des inspections : verdict des trois méthodes, limite utilisée et heure de la recalibration ; erreurs
-comptées sur les pièces d'exemple ; export CSV.}
+\capture{reel_fausse_alerte_vis.png}{Vis saine (\texttt{screw/test/good/039.png}) sous une ombre sur le côté : le modèle d'origine dépasse
+sa limite (score 2,05 pour une limite de 1,64) et rejette une pièce saine. L'interface explique que c'est la lumière qui le trompe.}
+\capture{reel_trois_methodes.png}{Comparaison côte à côte demandée par le sujet : écrou sain sous lumière jaune forte. Le modèle d'origine
+signale un défaut ; B3 et LightShift le déclarent conforme.}
+\capture{reel_defaut.png}{Écrou abîmé (\texttt{metal\_nut/test/scratch/021.png}) sous la même lumière jaune forte : LightShift détecte
+le défaut (score 20,54 pour une limite de 20,30). Les zones rouges recouvrent le vrai défaut, dont le contour blanc vient du masque MVTec.}
+\capture{reel_derive.png}{Dérive des scores d'un écrou sain sous les 15 lumières : au-dessus de ×1, la pièce est signalée. Le modèle d'origine
+dépasse sa limite en gamma et en lumière jaune ; B3 et LightShift restent sous la ligne.}
+
+\section{Recalibration avec peu d'images}
+\capture{reel_recalibration.png}{Recalibration B3 de l'écrou sous lumière jaune forte : 11 photos saines réservées à la calibration (jamais
+proposées à l'essai), α = 0,10. La règle conforme prend le 11\textsuperscript{e} score, $k = \lceil 12 \times 0{,}90 \rceil = 11$ : la
+limite passe de 2,12 à 2,49. Avec l'ancienne limite, les 11 pièces de calibration auraient été rejetées à tort.}
+\capture{reel_apres_recal.png}{Après recalibration, un écrou sain (\texttt{metal\_nut/test/good/009.png}) sous la même lumière redevient
+conforme avec le modèle d'origine : score 2,46 pour la limite recalibrée de 2,49.}
+
+\section{Historique et surveillance}
+\capture{reel_historique.png}{Historique de la démonstration : chaque pièce est analysée par les trois méthodes. Sur les pièces d'exemple,
+le modèle d'origine fait 15 fausses alertes sur 24 pièces saines, B3 et LightShift aucune ; LightShift manque 1 pièce abîmée sur 12.}
+\capture{reel_surveillance.png}{Surveillance du service avec les vrais modèles : 510 analyses sans erreur, temps de réponse médian de 553 ms
+et p95 de 688 ms sur processeur (sans carte graphique), limite active de chaque méthode pour chaque pièce.}
+
+\section{L'application redonne-t-elle les scores de l'étude ?}
+Le script \texttt{src/protocol/verify\_app.py} envoie à l'API de vraies photos MVTec AD (3 saines et 3 abîmées par pièce) et compare
+chaque score à celui calculé par le protocole. Sur l'écrou, la vis et le transistor, \textbf{144 analyses sur 144} donnent le même
+score, avec un écart relatif maximal de $9{,}1 \times 10^{-6}$ : l'application exécute bien les modèles évalués.
 
 \section{L'onglet « Résultats de l'étude »}
 L'interface affiche aussi les résultats du protocole, lus directement dans les fichiers de résultats (aucun chiffre écrit à la main).
-\capture{etude_gaufres.png}{« Sur 100 pièces, combien d'erreurs ? » : fausses alertes et défauts manqués du modèle d'origine, de B3 et
+\capture{reel_resultats.png}{« Sur 100 pièces, combien d'erreurs ? » : fausses alertes et défauts manqués du modèle d'origine, de B3 et
 de LightShift.}
 \capture{etude_gonogo.png}{Les jalons GO/NO-GO du sujet, calculés depuis les résultats.}
+\capture{etude_tests.png}{Tests appariés (Wilcoxon, correction de Holm) : le gain ne vient pas du hasard.}
+\capture{etude_logique.png}{Anomalies logiques (pièce intacte mais mal placée) : rappel par type de défaut (hypothèse H9).}
+\capture{etude_qr6.png}{QR6 : flou et perspective, mêmes règles que l'étude (hypothèse H8).}
 \capture{etude_extra.png}{Généralisation à trois catégories jamais utilisées, méthode figée.}
 \capture{etude_comparaisons.png}{Les comparaisons demandées par le sujet (DUA, STFPM), lues dans les fichiers de résultats.}
 \capture{etude_ad2.png}{Le résultat défavorable sur MVTec AD 2, affiché tel quel avec son étiquette.}
@@ -961,23 +1006,31 @@ données (\texttt{docs/DONNEES.md}) décrit les comptes, les types de défauts e
 
 \section{Qualité logicielle}
 \begin{itemize}
-\item \textbf{Tests} (\texttt{pytest}, 127 tests) : métriques sur cas jouets, alignement de statistiques, garantie de couverture de B3
+\item \textbf{Tests} (\texttt{pytest}, 128 tests) : métriques sur cas jouets, alignement de statistiques, garantie de couverture de B3
       sur données simulées, partitions disjointes et reproductibles, sélection qui ne lit jamais le test, B1 à mémoire égale, protocole
       complet sur un faux MVTec puis rechargé par l'application, API et historique.
 \item \textbf{Intégration continue} GitHub : tests de l'application et du protocole, construction de l'image Docker.
 \item \textbf{Docker} : \texttt{docker compose up --build} démarre l'application ; \texttt{INSTALL\_PROTOCOL=true} pour le mode protocole.
 \item \textbf{Reproductibilité} : notebooks Kaggle et Colab qui refont toute l'expérience ; empreintes SHA-256 des partitions.
+\item \textbf{Démo enregistrée} : \texttt{scripts/enregistrer\_demo.py} pilote l'application avec les vrais modèles, déroule le scénario
+      ci-dessous, et produit la vidéo sous-titrée et les captures du README.
 \end{itemize}
 
 \section{Scénario de démonstration}
+La vidéo de démonstration dure 5 min 40 et utilise les vrais modèles. Elle est enregistrée automatiquement, sans
+intervention, par le script \texttt{scripts/enregistrer\_demo.py} (option \texttt{--long}), et se trouve dans \texttt{docs/video/}.
+Elle suit ce scénario :
 \begin{enumerate}
-\item Pièce saine sous la lumière d'origine : « Conforme ».
-\item Même pièce sous lumière jaune : le modèle d'origine déclenche une fausse alerte.
-\item Les trois méthodes sur la même pièce : B3 et LightShift recalculent la limite pour cette lumière.
-\item Recalibrer avec 20 pièces saines : la limite bouge, la pièce redevient conforme.
-\item Pièce abîmée sous la même lumière : le défaut est toujours détecté.
-\item Vue de dérive, puis historique : le modèle d'origine accumule les fausses alertes, LightShift non.
-\item Onglet « Résultats de l'étude » : les vrais chiffres, y compris le résultat défavorable sur MVTec AD 2.
+\item Écrou sain sous la lumière d'origine : « Conforme » ; détails techniques (score, limite, source de la limite, temps).
+\item Même pièce sous lumière jaune, d'intensité légère à forte : le modèle d'origine déclenche une fausse alerte ; B3 et LightShift la
+      déclarent conforme ; curseur avant/après et les trois méthodes côte à côte.
+\item Écrou abîmé sous la même lumière : le défaut est détecté, les zones rouges recouvrent le contour du vrai défaut.
+\item Vis : une ombre sur le côté trompe le modèle d'origine, LightShift corrige ; pièce abîmée ; envoi d'une photo depuis le PC.
+\item Transistor : fausse alerte corrigée, pièces abîmées détectées.
+\item Recalibration B3 avec 11 pièces saines : la limite passe de 2,12 à 2,49 et la pièce saine redevient conforme ; retour à la
+      limite d'origine.
+\item Dérive des scores sous les 15 lumières (écrou, puis vis), historique avec export CSV, surveillance du service.
+\item Onglet « Résultats de l'étude » : les vrais chiffres, y compris les résultats défavorables et la vérification 144/144.
 \end{enumerate}
 
 
@@ -1006,7 +1059,7 @@ qui exécute les modèles évalués.
 
 \section*{Perspectives}
 Normalisation \emph{locale} (par zone de l'image) plutôt que globale, pour les éclairages réels ; plus de catégories MVTec AD 2 et de
-graines ; corrections géométriques (recalage) pour la perspective ; adaptateur appris (B4) ;
+graines ; le jeu VisA (facultatif dans le sujet, non traité ici) pour tester la généralité sur d'autres industries ; corrections géométriques (recalage) pour la perspective ; adaptateur appris (B4) ;
 surveillance automatique de la dérive des scores des pièces saines pour déclencher la recalibration.
 
 \section*{Conclusion}

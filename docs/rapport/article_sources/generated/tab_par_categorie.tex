@@ -1,0 +1,13 @@
+\small
+\begin{tabular}{lrrrrrrrrrrl}
+\toprule
+Catégorie & \multicolumn{3}{c}{Vanilla} & \multicolumn{3}{c}{B3} & \multicolumn{3}{c}{B2-Instance Norm+B3} & \multicolumn{2}{c}{AUROC} \\
+\midrule
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12} & R & FPR & F1 & R & FPR & F1 & R & FPR & F1 & Van. & meilleure B1/B2 \\
+\midrule
+\texttt{metal\_nut} & 1{,}000 & 0{,}410 & 0{,}956 & 0{,}985 & 0{,}111 & 0{,}979 & 0{,}995 & 0{,}065 & 0{,}990 & 0{,}995 & 0{,}999 {\footnotesize (Instance Norm)} \\
+\texttt{screw} & 0{,}959 & 0{,}677 & 0{,}875 & 0{,}752 & 0{,}201 & 0{,}822 & 0{,}802 & 0{,}130 & 0{,}867 & 0{,}869 & 0{,}920 {\footnotesize (Instance Norm)} \\
+\texttt{transistor} & 0{,}999 & 0{,}396 & 0{,}802 & 0{,}978 & 0{,}111 & 0{,}914 & 0{,}929 & 0{,}081 & 0{,}905 & 0{,}990 & 0{,}998 {\footnotesize (CORAL)} \\
+\texttt{carpet} & 0{,}999 & 0{,}764 & 0{,}890 & 0{,}992 & 0{,}481 & 0{,}924 & 0{,}996 & 0{,}096 & 0{,}983 & 0{,}984 & 0{,}998 {\footnotesize (Instance Norm)} \\
+\bottomrule
+\end{tabular}

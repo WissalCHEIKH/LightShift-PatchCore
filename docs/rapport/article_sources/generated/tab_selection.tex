@@ -1,0 +1,21 @@
+\small
+\begin{tabular}{lrrrc}
+\toprule
+Méthode (validation) & F1 & FPR & Rappel & FPR $\leq \alpha$ + 0,05 \\
+\midrule
+\textbf{B2-Instance Norm+B3} & 0{,}948 & 0{,}070 & 0{,}947 & oui \\
+B2-CORAL & 0{,}927 & 0{,}325 & 0{,}978 & non \\
+B1+B2-CORAL+B3 & 0{,}925 & 0{,}245 & 0{,}951 & non \\
+B1+B2-CORAL & 0{,}924 & 0{,}321 & 0{,}972 & non \\
+B2-CORAL+B3 & 0{,}918 & 0{,}244 & 0{,}941 & non \\
+B3 & 0{,}917 & 0{,}222 & 0{,}933 & non \\
+B1+B3 & 0{,}915 & 0{,}238 & 0{,}936 & non \\
+B1 & 0{,}912 & 0{,}359 & 0{,}970 & non \\
+B2-Flat-field+B3 & 0{,}910 & 0{,}236 & 0{,}931 & non \\
+B2-Instance Norm & 0{,}903 & 0{,}385 & 0{,}992 & non \\
+B2-AdaBN & 0{,}884 & 0{,}403 & 0{,}937 & non \\
+Vanilla & 0{,}880 & 0{,}575 & 0{,}990 & non \\
+B2-Flat-field & 0{,}870 & 0{,}586 & 0{,}986 & non \\
+B2-AdaBN+B3 & 0{,}856 & 0{,}245 & 0{,}859 & non \\
+\bottomrule
+\end{tabular}

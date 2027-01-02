@@ -1,0 +1,14 @@
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Variante & Banque (Mo) & Patchs & Construction (s) & p50 (ms) & p95 (ms) & Adaptation B2 (s) & Calibration B3 (s) \\
+\midrule
+Vanilla & 93 & 15\,872 & 62 & 38{,}0 & 40{,}0 & 0{,}0 & 2{,}0 \\
+B2-Instance Norm & 93 & 15\,872 & 61 & 38{,}7 & 40{,}5 & 0{,}0 & 2{,}0 \\
+B2-AdaBN & 93 & 15\,872 & 63 & 38{,}1 & 40{,}1 & 0{,}8 & 2{,}0 \\
+B2-CORAL & 93 & 15\,872 & 5 & 38{,}0 & 39{,}9 & 2{,}4 & 2{,}1 \\
+B2-Flat-field & 93 & 15\,872 & 61 & 45{,}9 & 49{,}6 & 0{,}0 & 2{,}6 \\
+B1 & 93 & 15\,872 & 184 & 38{,}1 & 39{,}9 & 0{,}0 & 2{,}0 \\
+B1+B2-CORAL & 93 & 15\,872 & 194 & 37{,}9 & 39{,}5 & 2{,}4 & 2{,}1 \\
+\bottomrule
+\end{tabular}

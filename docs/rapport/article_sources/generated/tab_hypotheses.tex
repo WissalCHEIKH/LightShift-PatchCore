@@ -1,0 +1,17 @@
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.4cm}l>{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+ & Hypothèse (26/12/2026) & Verdict & Ce que disent les données \\
+\midrule
+H1 & QR1 : la dérive de la couche 2 explique la baisse & \textcolor{gris}{non tranchée} & $\rho$ = 0{,}41 (couche 2, AUROC) ; dérive couche 2 0{,}99 contre couche 3 0{,}20 \\
+H2 & QR2 : surtout un problème de seuil & \textcolor{ok}{confirmée} & baisse d'AUROC $\leq$ 0{,}029 ; FPR de Vanilla 0{,}56 ; plus forte baisse : ombrage (l'exception attendue pour l'ombrage ne se vérifie pas nettement) \\
+H3a & QR3 : B3 ramène le FPR $\leq$ 0,15 partout & \textcolor{ko}{réfutée} & FPR de B3 entre 0{,}19 et 0{,}25 ; au-dessus de 0,15 : luminosité, contraste, gamma, temp. de couleur, ombrage \\
+H3b & QR3 : AdaBN ou CORAL améliore l'AUROC (jaune et ombrage) & \textcolor{ko}{réfutée} & temp. de couleur : Vanilla 0{,}977, CORAL 0{,}971, AdaBN 0{,}942 ; ombrage : Vanilla 0{,}951, CORAL 0{,}970 ; Instance Norm 0{,}983 (ombrage) aide plus \\
+H3c & QR3 : B1 aide, surtout sur les familles vues & \textcolor{ok}{confirmée} & test : AUROC B1 0{,}967 contre Vanilla 0{,}959 ; validation (carpet, metal\_nut, screw, transistor) : écart d'AUROC à Vanilla 0{,}023 avec la famille, 0{,}013 sans \\
+H3d & QR3 : la méthode retenue dépasse B3 & \textcolor{ok}{confirmée} & $\Delta$F1 = 0{,}026 [0{,}022 ; 0{,}030] \\
+H4 & QR4 : n $\geq$ 20 suffit (90\textsuperscript{e} centile du FPR $\leq$ 0,20) & \textcolor{ko}{réfutée} & n = 20 : 90\textsuperscript{e} centile 0{,}50 pour B3, 0{,}21 pour la méthode retenue ; n = 5 : seuil infini (toujours) \\
+H5 & QR5 : B2 et B3 coûtent $<$ 5\,\% de latence & \textcolor{ko}{réfutée en partie} & surcoût p95 : Instance Norm +1{,}4\,\%, AdaBN +0{,}4\,\%, CORAL −0{,}1\,\%, Flat-field +24{,}1\,\% ; B1 −0{,}2\,\% en latence, construction $\times$3{,}0 \\
+H6 & Limite de B3 : la garantie ne tient plus si la lumière continue de dériver & \textcolor{ok}{confirmée} & B3 calibré sous l'intensité 1, testé sous l'intensité 3 : FPR 0{,}87 (recalibré : 0{,}23) \\
+H7 & Texture : B2 aide moins sur carpet & \textcolor{ok}{confirmée} & meilleur gain d'AUROC de B2 : carpet 0{,}014 contre 0{,}021 en moyenne sur les objets \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,21 @@
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Méthode & Rappel & FPR & F1 & $\Delta$F1 vs Vanilla \\
+\midrule
+Vanilla & 0{,}989 {\footnotesize [0{,}987 ; 0{,}991]} & 0{,}562 {\footnotesize [0{,}552 ; 0{,}573]} & 0{,}881 {\footnotesize [0{,}878 ; 0{,}883]} & -- \\
+B3 & 0{,}927 {\footnotesize [0{,}923 ; 0{,}931]} & 0{,}226 {\footnotesize [0{,}215 ; 0{,}238]} & 0{,}910 {\footnotesize [0{,}906 ; 0{,}913]} & 0{,}029 {\footnotesize [0{,}025 ; 0{,}032]} \\
+B2-Instance Norm & 0{,}991 {\footnotesize [0{,}989 ; 0{,}993]} & 0{,}380 {\footnotesize [0{,}369 ; 0{,}391]} & 0{,}904 {\footnotesize [0{,}901 ; 0{,}906]} & 0{,}023 {\footnotesize [0{,}020 ; 0{,}026]} \\
+\textbf{B2-Instance Norm+B3} & 0{,}931 {\footnotesize [0{,}926 ; 0{,}935]} & 0{,}093 {\footnotesize [0{,}084 ; 0{,}102]} & 0{,}936 {\footnotesize [0{,}932 ; 0{,}940]} & 0{,}056 {\footnotesize [0{,}051 ; 0{,}059]} \\
+B2-AdaBN & 0{,}923 {\footnotesize [0{,}918 ; 0{,}928]} & 0{,}381 {\footnotesize [0{,}371 ; 0{,}390]} & 0{,}879 {\footnotesize [0{,}875 ; 0{,}882]} & −0{,}002 {\footnotesize [−0{,}006 ; 0{,}002]} \\
+B2-AdaBN+B3 & 0{,}844 {\footnotesize [0{,}839 ; 0{,}850]} & 0{,}236 {\footnotesize [0{,}227 ; 0{,}245]} & 0{,}851 {\footnotesize [0{,}846 ; 0{,}856]} & −0{,}029 {\footnotesize [−0{,}035 ; −0{,}025]} \\
+B2-CORAL & 0{,}977 {\footnotesize [0{,}974 ; 0{,}979]} & 0{,}301 {\footnotesize [0{,}288 ; 0{,}314]} & 0{,}931 {\footnotesize [0{,}928 ; 0{,}934]} & 0{,}050 {\footnotesize [0{,}047 ; 0{,}053]} \\
+B2-CORAL+B3 & 0{,}931 {\footnotesize [0{,}927 ; 0{,}935]} & 0{,}210 {\footnotesize [0{,}199 ; 0{,}222]} & 0{,}917 {\footnotesize [0{,}914 ; 0{,}921]} & 0{,}037 {\footnotesize [0{,}033 ; 0{,}040]} \\
+B2-Flat-field & 0{,}988 {\footnotesize [0{,}986 ; 0{,}990]} & 0{,}561 {\footnotesize [0{,}551 ; 0{,}572]} & 0{,}873 {\footnotesize [0{,}871 ; 0{,}876]} & −0{,}008 {\footnotesize [−0{,}010 ; −0{,}005]} \\
+B2-Flat-field+B3 & 0{,}925 {\footnotesize [0{,}921 ; 0{,}929]} & 0{,}231 {\footnotesize [0{,}220 ; 0{,}244]} & 0{,}904 {\footnotesize [0{,}901 ; 0{,}908]} & 0{,}024 {\footnotesize [0{,}020 ; 0{,}027]} \\
+B1 & 0{,}965 {\footnotesize [0{,}962 ; 0{,}968]} & 0{,}348 {\footnotesize [0{,}336 ; 0{,}361]} & 0{,}910 {\footnotesize [0{,}908 ; 0{,}913]} & 0{,}030 {\footnotesize [0{,}027 ; 0{,}032]} \\
+B1+B3 & 0{,}926 {\footnotesize [0{,}922 ; 0{,}930]} & 0{,}223 {\footnotesize [0{,}212 ; 0{,}235]} & 0{,}907 {\footnotesize [0{,}903 ; 0{,}911]} & 0{,}026 {\footnotesize [0{,}022 ; 0{,}029]} \\
+B1+B2-CORAL & 0{,}968 {\footnotesize [0{,}965 ; 0{,}970]} & 0{,}302 {\footnotesize [0{,}290 ; 0{,}314]} & 0{,}922 {\footnotesize [0{,}919 ; 0{,}925]} & 0{,}042 {\footnotesize [0{,}039 ; 0{,}044]} \\
+B1+B2-CORAL+B3 & 0{,}938 {\footnotesize [0{,}934 ; 0{,}942]} & 0{,}237 {\footnotesize [0{,}226 ; 0{,}249]} & 0{,}915 {\footnotesize [0{,}912 ; 0{,}919]} & 0{,}034 {\footnotesize [0{,}031 ; 0{,}037]} \\
+\bottomrule
+\end{tabular}
